@@ -21,6 +21,17 @@ Status: utkast 1. Ägare: projektägare på A&P (namnges). Beslut loggas i `docs
 
 **Grind 0:** ADR-001 och ADR-002 (behörighet) godkända av A&P. DPIA påbörjad. Testdata klar.
 
+**Status Etapp 0 (2026-12-11)**
+
+| # | Status | Dokument |
+|---|---|---|
+| 0.1 | Utkast klart, väntar på A&P:s godkännande. Beslut om Azure-prenumeration är öppet. | `docs/adr/ADR-001-plattform.md` |
+| 0.2 | Ej påbörjad | |
+| 0.3 | Utkast klart, 13 öppna frågor till A&P | `docs/datamodell.md` |
+| 0.4 | Utkast klart, 7 frågor till A&P. Hotbilden är en risklista, inte en fullständig hotmodell. | `docs/adr/ADR-002-behorighet-och-fillagring.md` |
+| 0.5 | Ej påbörjad | |
+| 0.6 | Ej påbörjad | |
+
 ## Etapp 1 – Grundläggande avtalshantering
 
 Mål: ett gemensamt, behörighetsstyrt avtalsregister med AI-inläsning som kräver godkännande, och datumbevakning med påminnelser.
