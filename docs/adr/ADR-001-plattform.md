@@ -196,6 +196,17 @@ Om B väljs:
 | 9 | Vem hos A&P godkänner behörighetsmodellen och är mottagare av säkerhetsgranskningen? | Grind 0 och 1 |
 | 10 | Får avtalstext skickas till en språkmodell som driftas i Azure inom EU? Finns kundavtal med sekretessvillkor som hindrar det? | Extraktionsdesign, val av modell |
 
+### Svar från A&P 2026-12-11
+
+| # | Svar | Konsekvens |
+|---|---|---|
+| 1 | Nej, A&P har ingen Azure-prenumeration i dag. Frågan om att skaffa en är öppen. | Alternativ B förutsätter en prenumeration och en utsedd förvaltare. Beslut krävs före arbetspaket 1.3. Arbetspaket 1.1, 1.2 och 1.5 kan byggas utan Azure. |
+| 7 | Ja, systemadministratörer får se alla avtal. | Dataverse-modellen räcker för Etapp 1–3. Alternativ C behövs inte av behörighetsskäl. Om svaret även gäller framtida personalavtal bekräftas vid Grind 0b. |
+| 8 | SharePoint är godkänt som fillagring. | ADR-002 ska utgå från filer i SharePoint och registret i Dataverse. Behörigheten ska styras från samma Entra-grupper på båda ställen och testas separat, inklusive sökning. Om Microsoft 365 Copilot används i tenanten är inte besvarat. |
+| 10 | Ja. I stort sett alla avtal är offentlig handling, och inga sekretessavtal hindrar. | Avtalstext får skickas till en språkmodell i Azure inom EU. De avtal som inte är offentliga behöver en känslighetsmarkering i datamodellen. |
+
+Antagande 2–6 och 9 är inte besvarade.
+
 ## Åtgärder
 
 1. [ ] A&P besvarar antagandena 1–10. Nummer 1, 7, 8 och 10 är blockerande.
