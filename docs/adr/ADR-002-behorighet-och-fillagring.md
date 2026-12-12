@@ -152,7 +152,7 @@ Testerna skrivs först och ska fallera innan modellen är på plats (CLAUDE.md r
 1. Användare utan grupp ser inga avtal, varken i listor, sökning eller via direkt id.
 2. Användare i nivå 1 ser inte avtal på nivå 2: inte i listor, inte i sökning, inte som antal, inte via direkt id, och inte via underposter.
 3. Direkt åtkomst via id till ett nekat avtal ger samma svar som för ett avtal som inte finns.
-4. Samma användare nekas filen i SharePoint via direkt länk och via SharePoint-sökning.
+4. Samma användare nekas filen i SharePoint via direkt länk och via SharePoint-sökning, och får inte fram avtalets innehåll via Microsoft 365 Copilot.
 5. Extraktionstjänsten kan inte sätta status godkänd och inte läsa avtal den inte fått i uppdrag.
 6. Flödeskontot kan inte läsa avtalstext.
 7. Efter nivåbyte 1 till 2 förlorar en nivå 1-användare åtkomst till både post och fil.
@@ -173,9 +173,20 @@ Testerna skrivs först och ska fallera innan modellen är på plats (CLAUDE.md r
 | 6 | Finns det i dag avtal som delats med externa parter via SharePoint? | Migrering, delning |
 | 7 | Är A&P en verksamhet som lyder under offentlighetsprincipen? Det påverkar gallring, arkivering och utlämnande. | Datamodell, lagringstid |
 
+### Svar från A&P 2026-12-12
+
+| # | Svar | Konsekvens |
+|---|---|---|
+| 1 | **Behöver bekräftas.** Svaret löd: "alla medarbetare som varken är ansvariga arkitekter eller medlemmar i ledningsgruppen". Tolkning: ansvariga arkitekter och ledningsgruppen ska se alla avtal och tillhör därför både nivå 1 och nivå 2. Övriga medarbetare har begränsad åtkomst och tillhör bara nivå 1. | Två målgrupper: `AP-Avtal-Begransad` = ansvariga arkitekter + ledningsgrupp. `AP-Avtal-Normal` = alla medarbetare. Om tolkningen är fel, och övriga medarbetare inte ska se några avtal alls, ska de inte ligga i någon grupp. Inga grupper skapas förrän detta är bekräftat. |
+| 2 | Avtalsadministratör är en utsedd person i ledningsgruppen, tillika ägare. | Namnet hålls utanför repot (CLAUDE.md regel 1) och anges i driftdokumentation hos A&P. En ersättare bör utses, eftersom rollen ensam kan ändra känslighetsnivå. |
+| 3 | Ja, Microsoft 365 Copilot används. | Begränsad upptäckbarhet är ett krav, inte ett tillval. Test 4 utökas: en nekad användare ska inte kunna få fram avtalsinnehåll via Copilot. Licenskravet för Restricted Content Discovery måste verifieras före arbetspaket 1.2. |
+| 7 | Nej, A&P lyder inte under offentlighetsprincipen. | Ingen skyldighet att lämna ut handlingar och inga arkivregler för allmänna handlingar. Lagringstid är A&P:s eget beslut, med hänsyn till bokföringsregler och preskription. Fältet Offentlig handling på Avtal anger att avtalet är offentligt hos motparten. |
+
+Frågorna 4, 5 och 6 är inte besvarade.
+
 ## Åtgärder
 
-1. [ ] A&P besvarar frågorna 1–7.
+1. [ ] A&P bekräftar tolkningen av svar 1 och besvarar frågorna 4–6.
 2. [ ] Verifiera punkterna märkta **[Osäkert]**: avstängning av delning, licenskrav för Restricted Content Discovery, loggning av filöppningar.
 3. [ ] Bevisa radnivåmönstret med testerna ovan i en utvecklingsmiljö innan arbetspaket 1.1 byggs ut.
 4. [ ] Ompröva fillagring för nivå 3 vid Grind 0b.

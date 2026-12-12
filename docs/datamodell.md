@@ -247,6 +247,7 @@ Uppgifter som inte är ett datum eller ett pris men som styr beräkningar.
 | Avtalsversion | Uppslag | |
 | Typ | Val: timpris, fast arvode, abonnemang, hyra, premie, annat | |
 | Benämning | Text | Rollnamn eller tjänst, till exempel "Seniorkonsult". **Aldrig ett personnamn.** |
+| Personbundet | Ja/nej | Ja när avtalet knyter priset till en namngiven person. Namnet lagras inte i registret. Det finns bara i källdokumentet. |
 | Belopp | Decimaltal | Exklusive moms |
 | Valuta | Val | SEK som förval |
 | Enhet | Val: timme, månad, år, styck | |
@@ -377,7 +378,7 @@ Tabellen är organisationsägd. Alla roller får skapa rader. Bara Avtalsadminis
 | Ansvarig, granskad av, uppladdad av, mottagare | Interna användare | Uppslag till användartabellen. Inga kopierade namn eller adresser. |
 | Part.Organisationsnummer | Kan vara personnummer för enskild firma | Öppen fråga 3 |
 | Källutdrag | Kan råka innehålla namn, till exempel undertecknare | Extraktionen ska inte extrahera undertecknare eller kontaktpersoner. Utdrag begränsas till 1 000 tecken. Kontrolleras i testdata. |
-| Pris.Benämning | Risk att konsulter namnges | Rollnamn, inte personnamn. Se öppen fråga 4. |
+| Pris.Benämning | Konsulter namnges i vissa underkonsultavtal (bekräftat av A&P) | Rollnamn i Benämning, och fältet Personbundet sätts till ja. Extraktionen ska ersätta personnamn med `[namn]` i källutdraget. Den som behöver namnet öppnar källdokumentet via sidhänvisningen. Ska ingå i DPIA och testas mot syntetiska avtal med påhittade namn. |
 | Fritextfält | Risk för personuppgifter | Hjälptext i gränssnittet. Granskas vid Grind 1. |
 
 Motpartens kontaktpersoner lagras inte. Det är en avsiktlig begränsning (öppen fråga 2).
@@ -402,9 +403,20 @@ Motpartens kontaktpersoner lagras inte. Det är en avsiktlig begränsning (öppe
 
 Frågor om behörighet och loggning finns i ADR-002.
 
+### Svar från A&P 2026-12-12
+
+| # | Svar | Konsekvens |
+|---|---|---|
+| 1 | A&P lyder inte under offentlighetsprincipen. | Arkivregler för allmänna handlingar gäller inte. Lagringstid efter avtalsslut är fortfarande obesvarad och är A&P:s eget beslut. |
+| 4 | Ja, priser är i vissa fall knutna till namngivna personer. | Fältet Personbundet har lagts till på Pris. Namn lagras inte i registret och maskeras i källutdrag. |
+| 7 | Nej, godkännaren behöver inte vara en annan person. | Ingen tvåhandsregel. Modellen är oförändrad. Granskningshändelsen visar ändå vem som registrerade och vem som godkände. |
+| 9 | Enskilda avrop hanteras i en annan process. | Avrop ligger utanför systemet. Ingen koppling mellan avtal behövs. |
+
+Frågorna 2, 3, 5, 6, 8 och 10–13 är inte besvarade.
+
 ## Att ompröva när systemet växer
 
-- **Avrop under ramavtal** (fråga 9) är den mest sannolika utbyggnaden.
+- **Avrop under ramavtal** ligger utanför systemet enligt A&P:s beslut. Om det ändras krävs en koppling mellan avtal.
 - **Sammansatta index** (fråga 12) kräver en undertabell till Indexvillkor.
 - **Filer i Dataverse för nivå 3** om personalavtal införs (ADR-002).
 - **Rapportering:** om dashboarden blir långsam kan godkända nyckelvärden speglas till Avtal. Det är en optimering, inte en ny källa till sanning.
