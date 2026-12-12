@@ -450,6 +450,19 @@ Uppgift från A&P 2026-12-12. Förslaget nedan är inte infört i tabellerna ova
 - Testdatan i `testdata/` saknar ett avtal som består av förfrågan, anbud och kontrakt med hänvisningar mellan handlingarna. Ett sådant testfall ska läggas till.
 - Avtalsvillkoren står ofta i förfrågan, inte i kontraktet. Extraktionen måste alltså läsa alla tre delarna, och paketen kan bli långa.
 
+### Svar från A&P 2026-12-12 om anbud och CV
+
+A&P laddar upp anbudet med bilagor, så att det går att verifiera hur en roll uppfylls. Före uppladdning maskar A&P porträttfoton och namn på referenspersoner.
+
+| Konsekvens | Kommentar |
+|---|---|
+| Avtalsarkivet kommer att innehålla CV. | Ett CV är en personuppgift även utan foto, eftersom det innehåller konsultens namn, utbildning och yrkeshistorik. Det ändrar inte A&P:s beslut, men behandlingen ska beskrivas i DPIA (arbetspaket 0.6) med ändamål, rättslig grund och lagringstid. |
+| Maskningen görs manuellt av A&P före uppladdning. | Systemet kontrollerar inte att den är gjord. En rutin och en kryssruta "bilagor är maskade" på Dokument föreslås. |
+| Inget extraheras ur CV. | Extraktionen hoppar över CV-sidor. Kravnivå per roll hämtas ur förfrågan, inte ur CV. |
+| Känslighetsnivå. | Avtal vars filer innehåller CV bör övervägas för nivå Begränsad. Nivån sätts per avtal, inte per fil, så alla handlingar i avtalet får då samma nivå. **Fråga till A&P:** ska alla medarbetare kunna öppna anbud med kollegors CV? |
+
+**Leverantörsavtal** (programvara, telefoni, kopiatorer med mera) ingår redan som egen kategori. Modellen har stöd för bindningstid, automatisk förlängning, uppsägningstid i dagar eller månader, och pris per månad, kvartal, år eller enhet. Fyra syntetiska leverantörsavtal finns i testdatan (AP-TEST-011 till 014). Det som saknas i modellen är antal licenser eller abonnemang per avtal, se öppen fråga 13.
+
 ## Att ompröva när systemet växer
 
 - **Avrop under ramavtal** ligger utanför systemet enligt A&P:s beslut. Om det ändras krävs en koppling mellan avtal.

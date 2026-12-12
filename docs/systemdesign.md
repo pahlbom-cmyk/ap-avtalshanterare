@@ -389,6 +389,24 @@ Vem som är förvaltare, och om det är A&P eller en partner, är inte bestämt 
 | 7 | Hur ska befintliga avtal läsas in: alla på en gång eller efter hand (datamodellen fråga 8)? | Kapacitet i kön, granskningskö |
 | 8 | Volym: antal avtal, sidantal, antal användare (ADR-001 antagande 3 och 4). | Lastberäkning |
 
+### Svar från A&P 2026-12-12
+
+| # | Svar | Konsekvens |
+|---|---|---|
+| 1 | Ja. Båda preciseringarna godkänns. | Beräkningskoden körs som serverregel i Dataverse. All körbar kod skrivs i C#. Förs in i ADR-001 när det godkänns vid Grind 0. |
+| 2 | Ingen Azure-prenumeration nu, kanske senare. | Arbetspaket 1.3 (AI-inläsning) skjuts upp. Etapp 1 byggs först som register med manuell registrering, bevakning och påminnelser. Arbetspaket 1.4 byggs och prövas med manuellt registrerade värden. Tabeller och granskningsvy förbereds för förslag från AI, så att inläsningen kan kopplas på utan ombyggnad. Se avsnittet nedan. |
+| 3 | En frist som infaller på en helg ska hanteras veckan innan. A&P vill också ha förvarning en och två månader innan. | **Regel:** om sista dag för en åtgärd infaller på en lördag, söndag eller helgdag flyttas den till närmast föregående vardag. Fristen flyttas alltid bakåt, aldrig framåt. Förvarning en och två månader innan täcks av påminnelserna 60 och 30 dagar före. Påminnelsen 90 dagar före ligger kvar tills A&P säger annat. Att helgdagar räknas på samma sätt som lördag och söndag är en tolkning som ska bekräftas. |
+| 6 | Förslag önskas. A&P kan sätta upp en egen adress för avtalspåminnelser. | **Förslag:** en delad brevlåda (funktionsbrevlåda) med den adress A&P föreslagit, `avtalspaminnelse@aop.se`. Flödenas tjänstekonto får rätt att skicka från den. Avtalsadministratörerna får läsrätt, så att svar på en påminnelse inte försvinner. Påminnelser i Teams skickas som chattmeddelande till den ansvarige. Om en delad brevlåda kräver egen licens är **[Osäkert]** och ska kontrolleras. |
+
+Frågorna 4, 5, 7 och 8 är inte besvarade.
+
+### Följder av att Azure väntar
+
+- **Etapp 1 delas i två steg.** Steg 1: arbetspaket 1.1, 1.2, 1.4 (manuella värden), 1.5, 1.6, 1.7, 1.8 och 1.9. Steg 2: arbetspaket 1.3 och AI-delen av 1.4, när A&P har beslutat om Azure.
+- **Grind 1 kan inte passeras helt utan 1.3.** A&P behöver ta ställning till om Grind 1 ska delas, så att steg 1 kan tas i drift för sig.
+- **Alternativet utan Azure** är AI Builder enligt alternativ A i ADR-001. Det har gränser som träffar långa ramavtal (50 sidor, 100 sekunder), och ett ramavtal under LOU består av tre handlingar som tillsammans ofta är längre än så. Det rekommenderas därför inte som ersättning. **[Bedömning]**
+- **Manuell registrering av ett tredelat ramavtal tar tid.** Nyttan av steg 1 ligger i bevakning och påminnelser, inte i minskad registrering.
+
 Att verifiera innan respektive arbetspaket byggs:
 
 - Största filstorlek i Dataverse filkolumn (1.1).

@@ -32,6 +32,12 @@ Status: utkast 1. Ägare: projektägare på A&P (namnges). Beslut loggas i `docs
 | 0.5 | Klar 2026-12-12 | 20 syntetiska avtal (21 filer) med facit i `testdata/`. Skapas av `tools/generate_testdata.py`. Två filer är skannade bilder utan textlager. Avvikelse: inget källutdrag går över en sidbrytning, se `testdata/README.md`. |
 | 0.6 | Ej påbörjad | |
 
+**Beslut från A&P 2026-12-12 som påverkar Etapp 1**
+
+- Ingen Azure-prenumeration nu. Arbetspaket 1.3 och AI-delen av 1.4 skjuts upp. Övriga arbetspaket byggs först. A&P behöver ta ställning till om Grind 1 ska delas.
+- Beräkningskoden körs i Dataverse och all körbar kod skrivs i C#.
+- Frister som infaller på helg flyttas till närmast föregående vardag.
+
 ## Etapp 1 – Grundläggande avtalshantering
 
 Mål: ett gemensamt, behörighetsstyrt avtalsregister med AI-inläsning som kräver godkännande, och datumbevakning med påminnelser.
