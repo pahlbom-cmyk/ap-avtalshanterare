@@ -29,14 +29,14 @@ Tre saker talar ändå för att göra bedömningen skriftligt:
 
 **Rekommendation:** A&P dokumenterar ett beslut om att en fullständig DPIA inte krävs för Etapp 1, med det här dokumentet som underlag, eller genomför en fullständig DPIA. Personalavtal (Grind 0b) kräver en egen DPIA oavsett.
 
-**Beslut [A&P]:** _______
+**Beslut A&P 2026-12-13:** En fullständig DPIA krävs inte för Etapp 1. En dokumenterad bedömning räcker. Det här dokumentet är underlaget och ska hållas aktuellt. Personalavtal kräver fortfarande en egen DPIA före Grind 0b.
 
 ## 2. Beskrivning av behandlingen
 
 | | |
 |---|---|
 | Personuppgiftsansvarig | A&P **[A&P: juridiskt namn och organisationsnummer]** |
-| Kontaktperson för dataskydd | **[A&P]** |
+| Kontaktperson för dataskydd | Projektägaren hos A&P ansvarar för dataskyddsfrågor i projektet (svar 2026-12-13). A&P har ett dataskyddsombud. Namn hålls utanför repot. |
 | Ändamål | Hålla ordning på A&P:s avtal, bevaka frister och prisjusteringar, och kunna visa vem som har registrerat och godkänt uppgifter. |
 | Registrerade | A&P:s medarbetare. Företrädare och kontaktpersoner hos motparter. Konsulter hos A&P och underkonsulter som nämns i avtal och anbud. Innehavare av enskild firma som är motpart. |
 | Antal registrerade | Uppskattning: A&P:s medarbetare, plus ett fåtal personer per avtal i cirka 100–150 avtal. **[A&P bekräftar]** |
@@ -154,8 +154,8 @@ Sannolikhet och konsekvens är leverantörens första bedömning. A&P ska göra 
 
 | # | Fråga | Behövs före |
 |---|---|---|
-| 1 | Krävs en fullständig DPIA, eller räcker en dokumenterad bedömning? | Grind 0 |
-| 2 | Vem hos A&P ansvarar för dataskyddsfrågor, och finns ett dataskyddsombud? | Grind 0 |
+| 1 | Krävs en fullständig DPIA, eller räcker en dokumenterad bedömning? **Besvarad 2026-12-13: bedömning räcker.** | Grind 0 |
+| 2 | Vem hos A&P ansvarar för dataskyddsfrågor, och finns ett dataskyddsombud? **Besvarad 2026-12-13: projektägaren ansvarar, och dataskyddsombud finns.** | Grind 0 |
 | 3 | Rättslig grund enligt avsnitt 4, särskilt för maskade CV och loggning. | Grind 1a |
 | 4 | Lagringstider enligt avsnitt 7. | Grind 1a |
 | 5 | Ska leverantören ha åtkomst till miljöer med riktiga uppgifter? I så fall behövs biträdesavtal. | Före första driftsättning |
