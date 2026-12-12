@@ -1,0 +1,113 @@
+{
+  "avtals_id": "AP-TEST-013",
+  "syntetiskt": true,
+  "titel": "Hyresavtal skrivare och kopiatorer",
+  "kategori": "Leverantörsavtal",
+  "kategori_sparrad": false,
+  "forvantad_kanslighetsniva": 1,
+  "svarigheter": [
+    "skannad",
+    "datumformat_punkt",
+    "automatisk_forlangning"
+  ],
+  "filer": [
+    {
+      "fil": "AP-TEST-013_huvudavtal.pdf",
+      "typ": "huvudavtal",
+      "format": "pdf",
+      "skannad": true,
+      "sidor": 1,
+      "sidnummer_ungefarliga": false
+    }
+  ],
+  "parter": [
+    {
+      "namn": "Testbyrån Alfa & Partner AB",
+      "organisationsnummer": "000000-0001",
+      "roll": "Kunden",
+      "kallutdrag": "Testbyrån Alfa & Partner AB, org.nr 000000-0001, nedan kallad Kunden",
+      "fil": "AP-TEST-013_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "namn": "Kontorsexempel Leasing AB",
+      "organisationsnummer": "000000-0113",
+      "roll": "Leverantören",
+      "kallutdrag": "Kontorsexempel Leasing AB, org.nr 000000-0113, nedan kallad Leverantören",
+      "fil": "AP-TEST-013_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "datum": [
+    {
+      "typ": "avtalsstart",
+      "datum": "2024-11-01",
+      "kallutdrag": "Hyrestiden är 36 månader räknat från 01.11.2024",
+      "fil": "AP-TEST-013_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "villkor": [
+    {
+      "typ": "löptid",
+      "varde": 36,
+      "enhet": "månader",
+      "kallutdrag": "Hyrestiden är 36 månader räknat från 01.11.2024",
+      "fil": "AP-TEST-013_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "uppsägningstid",
+      "varde": 3,
+      "enhet": "månader",
+      "kallutdrag": "Avtalet ska sägas upp senast tre månader före hyrestidens utgång. I annat fall förlängs det med 12 månader",
+      "fil": "AP-TEST-013_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "förlängningsvillkor",
+      "varde": 12,
+      "enhet": "månader",
+      "automatisk_forlangning": true,
+      "kallutdrag": "Avtalet ska sägas upp senast tre månader före hyrestidens utgång. I annat fall förlängs det med 12 månader",
+      "fil": "AP-TEST-013_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "priser": [
+    {
+      "typ": "hyra",
+      "benamning": "Hyra utrustning",
+      "belopp": 9750,
+      "valuta": "SEK",
+      "enhet": "kvartal",
+      "baspris": true,
+      "personbundet": false,
+      "kallutdrag": "Hyran är 9 750 kronor per kvartal",
+      "fil": "AP-TEST-013_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "indexvillkor": [],
+  "saknas": [
+    "avtalsslut_uttryckligt",
+    "indexvillkor"
+  ],
+  "galler_efter_tillagg": null,
+  "namn_som_ska_maskeras": [],
+  "kommentar": null
+}

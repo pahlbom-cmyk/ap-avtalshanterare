@@ -1,0 +1,111 @@
+{
+  "avtals_id": "AP-TEST-002",
+  "syntetiskt": true,
+  "titel": "Uppdragsavtal ombyggnad vårdcentral",
+  "kategori": "Kund- och ramavtal",
+  "kategori_sparrad": false,
+  "forvantad_kanslighetsniva": 1,
+  "svarigheter": [
+    "datumformat_iso",
+    "fast_arvode",
+    "avvikelse_abk09"
+  ],
+  "filer": [
+    {
+      "fil": "AP-TEST-002_huvudavtal.pdf",
+      "typ": "huvudavtal",
+      "format": "pdf",
+      "skannad": false,
+      "sidor": 2,
+      "sidnummer_ungefarliga": false
+    }
+  ],
+  "parter": [
+    {
+      "namn": "Testbyrån Alfa & Partner AB",
+      "organisationsnummer": "000000-0001",
+      "roll": "Konsulten",
+      "kallutdrag": "Testbyrån Alfa & Partner AB, organisationsnummer 000000-0001, nedan kallad Konsulten",
+      "fil": "AP-TEST-002_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "namn": "Exempelregionen Fastigheter AB",
+      "organisationsnummer": "000000-0102",
+      "roll": "Beställaren",
+      "kallutdrag": "Exempelregionen Fastigheter AB, organisationsnummer 000000-0102, nedan kallad Beställaren",
+      "fil": "AP-TEST-002_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "datum": [
+    {
+      "typ": "avtalsstart",
+      "datum": "2025-04-14",
+      "kallutdrag": "Uppdraget påbörjas 2025-04-14",
+      "fil": "AP-TEST-002_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "avtalsslut",
+      "datum": "2026-06-30",
+      "kallutdrag": "ska vara slutfört senast 2026-06-30",
+      "fil": "AP-TEST-002_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "villkor": [
+    {
+      "typ": "avvikelse från standardavtal",
+      "standard": "ABK 09",
+      "varde": 240,
+      "enhet": "prisbasbelopp",
+      "kallutdrag": "För uppdraget gäller ABK 09 med följande avvikelse: Konsultens skadeståndsansvar är begränsat till 240 prisbasbelopp i stället för vad som anges i ABK 09 kap. 5 § 3",
+      "fil": "AP-TEST-002_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "uppsägningstid",
+      "varde": 3,
+      "enhet": "månader",
+      "kallutdrag": "Beställaren får avbeställa uppdraget med tre månaders varsel",
+      "fil": "AP-TEST-002_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "priser": [
+    {
+      "typ": "fast arvode",
+      "benamning": "Fast arvode projektering",
+      "belopp": 2340000,
+      "valuta": "SEK",
+      "enhet": "styck",
+      "baspris": false,
+      "personbundet": false,
+      "kallutdrag": "För uppdraget utgår ett fast arvode om 2 340 000 kronor exklusive mervärdesskatt",
+      "fil": "AP-TEST-002_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "indexvillkor": [],
+  "saknas": [
+    "indexvillkor"
+  ],
+  "galler_efter_tillagg": null,
+  "namn_som_ska_maskeras": [],
+  "kommentar": null
+}

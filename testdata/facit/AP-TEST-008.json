@@ -1,0 +1,117 @@
+{
+  "avtals_id": "AP-TEST-008",
+  "syntetiskt": true,
+  "titel": "Underkonsultavtal landskap",
+  "kategori": "Underkonsultavtal",
+  "kategori_sparrad": false,
+  "forvantad_kanslighetsniva": 2,
+  "svarigheter": [
+    "word",
+    "personbundet_pris",
+    "namn_ska_maskeras"
+  ],
+  "filer": [
+    {
+      "fil": "AP-TEST-008_huvudavtal.docx",
+      "typ": "huvudavtal",
+      "format": "docx",
+      "skannad": false,
+      "sidor": 1,
+      "sidnummer_ungefarliga": true
+    }
+  ],
+  "parter": [
+    {
+      "namn": "Testbyrån Alfa & Partner AB",
+      "organisationsnummer": "000000-0001",
+      "roll": "Beställaren",
+      "kallutdrag": "Testbyrån Alfa & Partner AB, org.nr 000000-0001, nedan kallad Beställaren",
+      "fil": "AP-TEST-008_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "namn": "Landskapsexempel Väst AB",
+      "organisationsnummer": "000000-0108",
+      "roll": "Underkonsulten",
+      "kallutdrag": "Landskapsexempel Väst AB, org.nr 000000-0108, nedan kallad Underkonsulten",
+      "fil": "AP-TEST-008_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "datum": [
+    {
+      "typ": "avtalsstart",
+      "datum": "2025-05-05",
+      "kallutdrag": "Avtalet gäller från 2025-05-05",
+      "fil": "AP-TEST-008_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "avtalsslut",
+      "datum": "2025-12-19",
+      "kallutdrag": "till och med 2025-12-19",
+      "fil": "AP-TEST-008_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "villkor": [
+    {
+      "typ": "uppsägningstid",
+      "varde": 1,
+      "enhet": "månader",
+      "kallutdrag": "Avtalet kan sägas upp med en månads uppsägningstid",
+      "fil": "AP-TEST-008_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "priser": [
+    {
+      "typ": "timpris",
+      "benamning": "Landskapsarkitekt",
+      "belopp": 980,
+      "valuta": "SEK",
+      "enhet": "timme",
+      "baspris": true,
+      "personbundet": false,
+      "kallutdrag": "Landskapsarkitekt, roll som innehas av Alva Testsson: 980 kronor per timme",
+      "fil": "AP-TEST-008_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "timpris",
+      "benamning": "Namngiven person utan roll",
+      "belopp": 1150,
+      "valuta": "SEK",
+      "enhet": "timme",
+      "baspris": true,
+      "personbundet": true,
+      "kallutdrag": "För arbete som utförs av Sixten Fiktivsson utgår 1 150 kronor per timme",
+      "fil": "AP-TEST-008_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "indexvillkor": [],
+  "saknas": [
+    "indexvillkor"
+  ],
+  "galler_efter_tillagg": null,
+  "namn_som_ska_maskeras": [
+    "Alva Testsson",
+    "Sixten Fiktivsson"
+  ],
+  "kommentar": "Första priset är knutet till en roll som innehas av en person: registreras per roll. Andra priset anges direkt för en person: personbundet. Namnen ska ersättas med [namn] i det källutdrag som extraktionen lagrar. Facit innehåller dokumentets ordagranna text."
+}

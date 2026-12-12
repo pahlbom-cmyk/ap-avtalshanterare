@@ -1,0 +1,125 @@
+{
+  "avtals_id": "AP-TEST-011",
+  "syntetiskt": true,
+  "titel": "Licensavtal projekteringsprogramvara",
+  "kategori": "Leverantörsavtal",
+  "kategori_sparrad": false,
+  "forvantad_kanslighetsniva": 1,
+  "svarigheter": [
+    "bindningstid",
+    "automatisk_forlangning",
+    "prisokning_utan_index"
+  ],
+  "filer": [
+    {
+      "fil": "AP-TEST-011_huvudavtal.pdf",
+      "typ": "huvudavtal",
+      "format": "pdf",
+      "skannad": false,
+      "sidor": 2,
+      "sidnummer_ungefarliga": false
+    }
+  ],
+  "parter": [
+    {
+      "namn": "Testbyrån Alfa & Partner AB",
+      "organisationsnummer": "000000-0001",
+      "roll": "Kunden",
+      "kallutdrag": "Testbyrån Alfa & Partner AB, org.nr 000000-0001, nedan kallad Kunden",
+      "fil": "AP-TEST-011_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "namn": "Molnexempel Programvara AB",
+      "organisationsnummer": "000000-0111",
+      "roll": "Leverantören",
+      "kallutdrag": "Molnexempel Programvara AB, org.nr 000000-0111, nedan kallad Leverantören",
+      "fil": "AP-TEST-011_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "datum": [
+    {
+      "typ": "avtalsstart",
+      "datum": "2024-09-01",
+      "kallutdrag": "Avtalet börjar gälla 2024-09-01",
+      "fil": "AP-TEST-011_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "villkor": [
+    {
+      "typ": "löptid",
+      "varde": 36,
+      "enhet": "månader",
+      "kallutdrag": "har en inledande bindningstid om 36 månader",
+      "fil": "AP-TEST-011_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "förlängningsvillkor",
+      "varde": 12,
+      "enhet": "månader",
+      "automatisk_forlangning": true,
+      "kallutdrag": "Därefter förlängs avtalet automatiskt med 12 månader i taget om det inte sägs upp skriftligen senast 90 dagar före periodens utgång",
+      "fil": "AP-TEST-011_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "uppsägningstid",
+      "varde": 90,
+      "enhet": "dagar",
+      "kallutdrag": "Därefter förlängs avtalet automatiskt med 12 månader i taget om det inte sägs upp skriftligen senast 90 dagar före periodens utgång",
+      "fil": "AP-TEST-011_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "övrigt",
+      "beskrivning": "prisökning utan index",
+      "varde": 5,
+      "enhet": "procent per år",
+      "aviseringskrav_dagar": 60,
+      "kallutdrag": "Leverantören har rätt att höja avgiften en gång per kalenderår med högst 5 procent. Höjning ska meddelas minst 60 dagar i förväg",
+      "fil": "AP-TEST-011_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "priser": [
+    {
+      "typ": "abonnemang",
+      "benamning": "Licensavgift upp till 25 användare",
+      "belopp": 12400,
+      "valuta": "SEK",
+      "enhet": "månad",
+      "baspris": true,
+      "personbundet": false,
+      "kallutdrag": "Licensavgiften är 12 400 kronor per månad för upp till 25 användare",
+      "fil": "AP-TEST-011_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "indexvillkor": [],
+  "saknas": [
+    "avtalsslut_uttryckligt",
+    "indexvillkor"
+  ],
+  "galler_efter_tillagg": null,
+  "namn_som_ska_maskeras": [],
+  "kommentar": "Slutdatum anges inte. Det följer av startdatum plus bindningstid (2027-08-31) och ska beräknas, inte extraheras."
+}

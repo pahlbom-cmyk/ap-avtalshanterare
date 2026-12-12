@@ -1,0 +1,110 @@
+{
+  "avtals_id": "AP-TEST-018",
+  "syntetiskt": true,
+  "titel": "Försäkringsbrev konsultansvarsförsäkring",
+  "kategori": "Övriga avtal",
+  "kategori_sparrad": false,
+  "forvantad_kanslighetsniva": 1,
+  "svarigheter": [
+    "arlig_fornyelse",
+    "kort_uppsagningstid"
+  ],
+  "filer": [
+    {
+      "fil": "AP-TEST-018_huvudavtal.pdf",
+      "typ": "huvudavtal",
+      "format": "pdf",
+      "skannad": false,
+      "sidor": 1,
+      "sidnummer_ungefarliga": false
+    }
+  ],
+  "parter": [
+    {
+      "namn": "Testbyrån Alfa & Partner AB",
+      "organisationsnummer": "000000-0001",
+      "roll": "Försäkringstagaren",
+      "kallutdrag": "Testbyrån Alfa & Partner AB, org.nr 000000-0001, nedan kallad Försäkringstagaren",
+      "fil": "AP-TEST-018_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "namn": "Provförsäkringar Ömsesidigt",
+      "organisationsnummer": "000000-0118",
+      "roll": "Försäkringsgivaren",
+      "kallutdrag": "Provförsäkringar Ömsesidigt, org.nr 000000-0118, nedan kallad Försäkringsgivaren",
+      "fil": "AP-TEST-018_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "datum": [
+    {
+      "typ": "avtalsstart",
+      "datum": "2025-01-01",
+      "kallutdrag": "Försäkringstiden är 2025-01-01",
+      "fil": "AP-TEST-018_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "avtalsslut",
+      "datum": "2025-12-31",
+      "kallutdrag": "– 2025-12-31",
+      "fil": "AP-TEST-018_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "villkor": [
+    {
+      "typ": "förlängningsvillkor",
+      "varde": 1,
+      "enhet": "år",
+      "automatisk_forlangning": true,
+      "kallutdrag": "Försäkringen förnyas för ett år i taget om den inte sägs upp senast en månad före försäkringstidens utgång",
+      "fil": "AP-TEST-018_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "uppsägningstid",
+      "varde": 1,
+      "enhet": "månader",
+      "kallutdrag": "Försäkringen förnyas för ett år i taget om den inte sägs upp senast en månad före försäkringstidens utgång",
+      "fil": "AP-TEST-018_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "priser": [
+    {
+      "typ": "premie",
+      "benamning": "Årspremie",
+      "belopp": 84300,
+      "valuta": "SEK",
+      "enhet": "år",
+      "baspris": true,
+      "personbundet": false,
+      "kallutdrag": "Årspremien är 84 300 kronor",
+      "fil": "AP-TEST-018_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "indexvillkor": [],
+  "saknas": [
+    "indexvillkor"
+  ],
+  "galler_efter_tillagg": null,
+  "namn_som_ska_maskeras": [],
+  "kommentar": null
+}

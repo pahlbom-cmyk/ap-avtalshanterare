@@ -1,0 +1,77 @@
+{
+  "avtals_id": "AP-TEST-016",
+  "syntetiskt": true,
+  "titel": "Anställningsavtal vikariat",
+  "kategori": "Personalavtal",
+  "kategori_sparrad": true,
+  "forvantad_kanslighetsniva": 3,
+  "svarigheter": [
+    "word",
+    "personalavtal_sparrad_kategori",
+    "tidsbegransad"
+  ],
+  "filer": [
+    {
+      "fil": "AP-TEST-016_huvudavtal.docx",
+      "typ": "huvudavtal",
+      "format": "docx",
+      "skannad": false,
+      "sidor": 1,
+      "sidnummer_ungefarliga": true
+    }
+  ],
+  "parter": [
+    {
+      "namn": "Testbyrån Alfa & Partner AB",
+      "organisationsnummer": "000000-0001",
+      "roll": "Arbetsgivare",
+      "kallutdrag": "Arbetsgivare: Testbyrån Alfa & Partner AB, org.nr 000000-0001",
+      "fil": "AP-TEST-016_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "namn": "Tove Provdal",
+      "organisationsnummer": null,
+      "roll": "Arbetstagare",
+      "kallutdrag": "Arbetstagare: Tove Provdal, personnummer ÅÅMMDD-XXXX",
+      "fil": "AP-TEST-016_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "datum": [
+    {
+      "typ": "avtalsstart",
+      "datum": "2025-08-18",
+      "kallutdrag": "Anställningen är ett vikariat från 2025-08-18",
+      "fil": "AP-TEST-016_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "avtalsslut",
+      "datum": "2026-06-30",
+      "kallutdrag": "till och med 2026-06-30",
+      "fil": "AP-TEST-016_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "villkor": [],
+  "priser": [],
+  "indexvillkor": [],
+  "saknas": [
+    "uppsägningstid",
+    "priser"
+  ],
+  "galler_efter_tillagg": null,
+  "namn_som_ska_maskeras": [
+    "Tove Provdal"
+  ],
+  "kommentar": "Spärrad kategori, se AP-TEST-015."
+}

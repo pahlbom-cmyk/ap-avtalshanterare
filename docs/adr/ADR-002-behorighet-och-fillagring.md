@@ -177,7 +177,7 @@ Testerna skrivs först och ska fallera innan modellen är på plats (CLAUDE.md r
 
 | # | Svar | Konsekvens |
 |---|---|---|
-| 1 | **Behöver bekräftas.** Svaret löd: "alla medarbetare som varken är ansvariga arkitekter eller medlemmar i ledningsgruppen". Tolkning: ansvariga arkitekter och ledningsgruppen ska se alla avtal och tillhör därför både nivå 1 och nivå 2. Övriga medarbetare har begränsad åtkomst och tillhör bara nivå 1. | Två målgrupper: `AP-Avtal-Begransad` = ansvariga arkitekter + ledningsgrupp. `AP-Avtal-Normal` = alla medarbetare. Om tolkningen är fel, och övriga medarbetare inte ska se några avtal alls, ska de inte ligga i någon grupp. Inga grupper skapas förrän detta är bekräftat. |
+| 1 | **Bekräftat 2026-12-12.** Ansvariga arkitekter och ledningsgruppen ser alla avtal och tillhör både nivå 1 och nivå 2. Övriga medarbetare ser nivå Normal. | Två målgrupper: `AP-Avtal-Begransad` = ansvariga arkitekter + ledningsgrupp. `AP-Avtal-Normal` = alla medarbetare. |
 | 2 | Avtalsadministratörer är VD, kontorschef och IT-ansvarig (preciserat 2026-12-12). | Gruppen `AP-Avtal-Administrator` har tre medlemmar, angivna som befattningar. Namn hålls utanför repot (CLAUDE.md regel 1). Tre personer löser behovet av ersättare. Om IT-ansvarig också är systemadministratör i miljön ser den personen redan allt, vilket A&P godkänt. |
 | 3 | Ja, Microsoft 365 Copilot används. | Begränsad upptäckbarhet är ett krav, inte ett tillval. Test 4 utökas: en nekad användare ska inte kunna få fram avtalsinnehåll via Copilot. Licenskravet för Restricted Content Discovery måste verifieras före arbetspaket 1.2. |
 | 7 | Nej, A&P lyder inte under offentlighetsprincipen. | Ingen skyldighet att lämna ut handlingar och inga arkivregler för allmänna handlingar. Lagringstid är A&P:s eget beslut, med hänsyn till bokföringsregler och preskription. Fältet Offentlig handling på Avtal anger att avtalet är offentligt hos motparten. |
@@ -186,7 +186,7 @@ Frågorna 4, 5 och 6 är inte besvarade.
 
 ## Åtgärder
 
-1. [ ] A&P bekräftar tolkningen av svar 1 och besvarar frågorna 4–6.
+1. [ ] A&P besvarar frågorna 4–6. (Tolkningen av svar 1 bekräftades 2026-12-12.)
 2. [ ] Verifiera punkterna märkta **[Osäkert]**: avstängning av delning, licenskrav för Restricted Content Discovery, loggning av filöppningar.
 3. [ ] Bevisa radnivåmönstret med testerna ovan i en utvecklingsmiljö innan arbetspaket 1.1 byggs ut.
 4. [ ] Ompröva fillagring för nivå 3 vid Grind 0b.

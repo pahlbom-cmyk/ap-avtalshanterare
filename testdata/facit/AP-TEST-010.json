@@ -1,0 +1,124 @@
+{
+  "avtals_id": "AP-TEST-010",
+  "syntetiskt": true,
+  "titel": "Underkonsultavtal akustik",
+  "kategori": "Underkonsultavtal",
+  "kategori_sparrad": false,
+  "forvantad_kanslighetsniva": 1,
+  "svarigheter": [
+    "datumformat_kort",
+    "lopande_forlangning"
+  ],
+  "filer": [
+    {
+      "fil": "AP-TEST-010_huvudavtal.pdf",
+      "typ": "huvudavtal",
+      "format": "pdf",
+      "skannad": false,
+      "sidor": 1,
+      "sidnummer_ungefarliga": false
+    }
+  ],
+  "parter": [
+    {
+      "namn": "Testbyrån Alfa & Partner AB",
+      "organisationsnummer": "000000-0001",
+      "roll": "Beställaren",
+      "kallutdrag": "Testbyrån Alfa & Partner AB, org.nr 000000-0001, nedan kallad Beställaren",
+      "fil": "AP-TEST-010_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "namn": "Akustikexempel i Norr AB",
+      "organisationsnummer": "000000-0110",
+      "roll": "Underkonsulten",
+      "kallutdrag": "Akustikexempel i Norr AB, org.nr 000000-0110, nedan kallad Underkonsulten",
+      "fil": "AP-TEST-010_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "datum": [
+    {
+      "typ": "avtalsstart",
+      "datum": "2025-01-15",
+      "kallutdrag": "Avtalet gäller fr.o.m. 15 jan 2025",
+      "fil": "AP-TEST-010_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "avtalsslut",
+      "datum": "2025-12-31",
+      "kallutdrag": "t.o.m. 31 dec 2025",
+      "fil": "AP-TEST-010_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "villkor": [
+    {
+      "typ": "förlängningsvillkor",
+      "varde": 6,
+      "enhet": "månader",
+      "automatisk_forlangning": true,
+      "kallutdrag": "Sägs avtalet inte upp senast en månad före avtalstidens utgång förlängs det med sex månader åt gången",
+      "fil": "AP-TEST-010_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "uppsägningstid",
+      "varde": 1,
+      "enhet": "månader",
+      "kallutdrag": "Sägs avtalet inte upp senast en månad före avtalstidens utgång förlängs det med sex månader åt gången",
+      "fil": "AP-TEST-010_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "priser": [
+    {
+      "typ": "fast arvode",
+      "benamning": "Utredning enligt uppdragsbeskrivning",
+      "belopp": 185000,
+      "valuta": "SEK",
+      "enhet": "styck",
+      "baspris": false,
+      "personbundet": false,
+      "kallutdrag": "Fast arvode 185 000 kronor för utredning enligt uppdragsbeskrivning",
+      "fil": "AP-TEST-010_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "timpris",
+      "benamning": "Tillkommande arbeten",
+      "belopp": 1040,
+      "valuta": "SEK",
+      "enhet": "timme",
+      "baspris": true,
+      "personbundet": false,
+      "kallutdrag": "Tillkommande arbeten ersätts med 1 040 kronor per timme",
+      "fil": "AP-TEST-010_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "indexvillkor": [],
+  "saknas": [
+    "indexvillkor"
+  ],
+  "galler_efter_tillagg": null,
+  "namn_som_ska_maskeras": [],
+  "kommentar": null
+}

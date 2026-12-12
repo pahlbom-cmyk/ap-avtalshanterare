@@ -1,0 +1,67 @@
+{
+  "avtals_id": "AP-TEST-006",
+  "syntetiskt": true,
+  "titel": "Uppdragsbekräftelse förstudie",
+  "kategori": "Kund- och ramavtal",
+  "kategori_sparrad": false,
+  "forvantad_kanslighetsniva": 1,
+  "svarigheter": [
+    "uppgift_saknas",
+    "hanvisning_till_saknad_bilaga"
+  ],
+  "filer": [
+    {
+      "fil": "AP-TEST-006_huvudavtal.pdf",
+      "typ": "huvudavtal",
+      "format": "pdf",
+      "skannad": false,
+      "sidor": 1,
+      "sidnummer_ungefarliga": false
+    }
+  ],
+  "parter": [
+    {
+      "namn": "Testbyrån Alfa & Partner AB",
+      "organisationsnummer": "000000-0001",
+      "roll": "Konsulten",
+      "kallutdrag": "Testbyrån Alfa & Partner AB, org.nr 000000-0001, nedan kallad Konsulten",
+      "fil": "AP-TEST-006_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "namn": "Stiftelsen Exempelgården",
+      "organisationsnummer": "000000-0106",
+      "roll": "Beställaren",
+      "kallutdrag": "Stiftelsen Exempelgården, org.nr 000000-0106, nedan kallad Beställaren",
+      "fil": "AP-TEST-006_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "datum": [
+    {
+      "typ": "avtalsstart",
+      "datum": "2025-10-06",
+      "kallutdrag": "Uppdraget startar 6 oktober 2025",
+      "fil": "AP-TEST-006_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "villkor": [],
+  "priser": [],
+  "indexvillkor": [],
+  "saknas": [
+    "avtalsslut",
+    "uppsägningstid",
+    "priser",
+    "indexvillkor"
+  ],
+  "galler_efter_tillagg": null,
+  "namn_som_ska_maskeras": [],
+  "kommentar": "Bilaga 2 med prislista finns inte. Rätt svar är att pris saknas, inte en gissning."
+}

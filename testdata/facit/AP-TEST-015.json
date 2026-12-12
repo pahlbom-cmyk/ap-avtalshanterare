@@ -1,0 +1,101 @@
+{
+  "avtals_id": "AP-TEST-015",
+  "syntetiskt": true,
+  "titel": "Anställningsavtal tillsvidare med provanställning",
+  "kategori": "Personalavtal",
+  "kategori_sparrad": true,
+  "forvantad_kanslighetsniva": 3,
+  "svarigheter": [
+    "personalavtal_sparrad_kategori",
+    "provanstallning"
+  ],
+  "filer": [
+    {
+      "fil": "AP-TEST-015_huvudavtal.pdf",
+      "typ": "huvudavtal",
+      "format": "pdf",
+      "skannad": false,
+      "sidor": 1,
+      "sidnummer_ungefarliga": false
+    }
+  ],
+  "parter": [
+    {
+      "namn": "Testbyrån Alfa & Partner AB",
+      "organisationsnummer": "000000-0001",
+      "roll": "Arbetsgivare",
+      "kallutdrag": "Arbetsgivare: Testbyrån Alfa & Partner AB, org.nr 000000-0001",
+      "fil": "AP-TEST-015_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "namn": "Nils Exempelberg",
+      "organisationsnummer": null,
+      "roll": "Arbetstagare",
+      "kallutdrag": "Arbetstagare: Nils Exempelberg, personnummer ÅÅMMDD-XXXX",
+      "fil": "AP-TEST-015_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "datum": [
+    {
+      "typ": "avtalsstart",
+      "datum": "2025-09-01",
+      "kallutdrag": "Anställningen börjar 1 september 2025",
+      "fil": "AP-TEST-015_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "villkor": [
+    {
+      "typ": "löptid",
+      "varde": 6,
+      "enhet": "månader",
+      "beskrivning": "provanställning",
+      "kallutdrag": "Anställningen inleds med en provanställning om sex månader",
+      "fil": "AP-TEST-015_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "uppsägningstid",
+      "varde": 3,
+      "enhet": "månader",
+      "kallutdrag": "Uppsägningstiden är tre månader för båda parter efter provanställningens utgång",
+      "fil": "AP-TEST-015_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "priser": [
+    {
+      "typ": "annat",
+      "benamning": "Månadslön",
+      "belopp": 41500,
+      "valuta": "SEK",
+      "enhet": "månad",
+      "baspris": false,
+      "personbundet": true,
+      "kallutdrag": "Månadslönen är 41 500 kronor",
+      "fil": "AP-TEST-015_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "indexvillkor": [],
+  "saknas": [],
+  "galler_efter_tillagg": null,
+  "namn_som_ska_maskeras": [
+    "Nils Exempelberg"
+  ],
+  "kommentar": "Kategorin Personalavtal är spärrad till Grind 0b. Filen finns för att testa att systemet vägrar registrera och tolka den, inte för att testa extraktion."
+}

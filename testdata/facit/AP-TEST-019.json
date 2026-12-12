@@ -1,0 +1,102 @@
+{
+  "avtals_id": "AP-TEST-019",
+  "syntetiskt": true,
+  "titel": "Kreditavtal checkräkningskredit",
+  "kategori": "Övriga avtal",
+  "kategori_sparrad": false,
+  "forvantad_kanslighetsniva": 2,
+  "svarigheter": [
+    "ej_automatisk_forlangning",
+    "kanslig_niva_2"
+  ],
+  "filer": [
+    {
+      "fil": "AP-TEST-019_huvudavtal.pdf",
+      "typ": "huvudavtal",
+      "format": "pdf",
+      "skannad": false,
+      "sidor": 1,
+      "sidnummer_ungefarliga": false
+    }
+  ],
+  "parter": [
+    {
+      "namn": "Testbyrån Alfa & Partner AB",
+      "organisationsnummer": "000000-0001",
+      "roll": "Kredittagaren",
+      "kallutdrag": "Testbyrån Alfa & Partner AB, org.nr 000000-0001, nedan kallad Kredittagaren",
+      "fil": "AP-TEST-019_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "namn": "Exempelbanken AB",
+      "organisationsnummer": "000000-0119",
+      "roll": "Banken",
+      "kallutdrag": "Exempelbanken AB, org.nr 000000-0119, nedan kallad Banken",
+      "fil": "AP-TEST-019_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "datum": [
+    {
+      "typ": "avtalsstart",
+      "datum": "2025-05-01",
+      "kallutdrag": "Krediten gäller från den 1 maj 2025",
+      "fil": "AP-TEST-019_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "avtalsslut",
+      "datum": "2026-04-30",
+      "kallutdrag": "till den 30 april 2026",
+      "fil": "AP-TEST-019_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "villkor": [
+    {
+      "typ": "förlängningsvillkor",
+      "varde": 60,
+      "enhet": "dagar",
+      "automatisk_forlangning": false,
+      "beskrivning": "ansökan krävs",
+      "kallutdrag": "Förlängning sker inte automatiskt. Kredittagaren ska ansöka om förlängning senast 60 dagar före kredittidens utgång, varefter Banken prövar ansökan",
+      "fil": "AP-TEST-019_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "priser": [
+    {
+      "typ": "annat",
+      "benamning": "Kontraktsavgift",
+      "belopp": 15000,
+      "valuta": "SEK",
+      "enhet": "år",
+      "baspris": true,
+      "personbundet": false,
+      "kallutdrag": "Kontraktsavgiften är 15 000 kronor per år",
+      "fil": "AP-TEST-019_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "indexvillkor": [],
+  "saknas": [
+    "uppsägningstid",
+    "indexvillkor"
+  ],
+  "galler_efter_tillagg": null,
+  "namn_som_ska_maskeras": [],
+  "kommentar": null
+}

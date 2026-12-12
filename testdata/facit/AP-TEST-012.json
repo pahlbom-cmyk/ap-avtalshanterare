@@ -1,0 +1,102 @@
+{
+  "avtals_id": "AP-TEST-012",
+  "syntetiskt": true,
+  "titel": "Avtal om IT-drift och support",
+  "kategori": "Leverantörsavtal",
+  "kategori_sparrad": false,
+  "forvantad_kanslighetsniva": 1,
+  "svarigheter": [
+    "word",
+    "annat_index_an_k21"
+  ],
+  "filer": [
+    {
+      "fil": "AP-TEST-012_huvudavtal.docx",
+      "typ": "huvudavtal",
+      "format": "docx",
+      "skannad": false,
+      "sidor": 1,
+      "sidnummer_ungefarliga": true
+    }
+  ],
+  "parter": [
+    {
+      "namn": "Testbyrån Alfa & Partner AB",
+      "organisationsnummer": "000000-0001",
+      "roll": "Kunden",
+      "kallutdrag": "Testbyrån Alfa & Partner AB, org.nr 000000-0001, nedan kallad Kunden",
+      "fil": "AP-TEST-012_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "namn": "Provdrift Sverige AB",
+      "organisationsnummer": "000000-0112",
+      "roll": "Leverantören",
+      "kallutdrag": "Provdrift Sverige AB, org.nr 000000-0112, nedan kallad Leverantören",
+      "fil": "AP-TEST-012_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "datum": [
+    {
+      "typ": "avtalsstart",
+      "datum": "2025-07-01",
+      "kallutdrag": "Avtalet gäller från 1 juli 2025",
+      "fil": "AP-TEST-012_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "villkor": [
+    {
+      "typ": "uppsägningstid",
+      "varde": 6,
+      "enhet": "månader",
+      "kallutdrag": "Avtalet kan sägas upp av vardera parten med sex månaders uppsägningstid",
+      "fil": "AP-TEST-012_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "priser": [
+    {
+      "typ": "abonnemang",
+      "benamning": "Drift och support",
+      "belopp": 28900,
+      "valuta": "SEK",
+      "enhet": "månad",
+      "baspris": true,
+      "personbundet": false,
+      "kallutdrag": "Fast månadsavgift för drift och support: 28 900 kronor",
+      "fil": "AP-TEST-012_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "indexvillkor": [
+    {
+      "indexserie": "Arbetskostnadsindex för tjänstemän (AKI)",
+      "basmanad": "2025-06",
+      "regleringstidpunkt": "07-01",
+      "frekvens": "årligen",
+      "kallutdrag": "Månadsavgiften justeras årligen per den 1 juli med förändringen i Arbetskostnadsindex för tjänstemän (AKI), med juni 2025 som basmånad",
+      "fil": "AP-TEST-012_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "saknas": [
+    "avtalsslut"
+  ],
+  "galler_efter_tillagg": null,
+  "namn_som_ska_maskeras": [],
+  "kommentar": null
+}

@@ -1,0 +1,122 @@
+{
+  "avtals_id": "AP-TEST-017",
+  "syntetiskt": true,
+  "titel": "Hyresavtal kontorslokal",
+  "kategori": "Övriga avtal",
+  "kategori_sparrad": false,
+  "forvantad_kanslighetsniva": 1,
+  "svarigheter": [
+    "lang_uppsagningstid",
+    "index_kpi",
+    "forlangning_flera_ar"
+  ],
+  "filer": [
+    {
+      "fil": "AP-TEST-017_huvudavtal.pdf",
+      "typ": "huvudavtal",
+      "format": "pdf",
+      "skannad": false,
+      "sidor": 2,
+      "sidnummer_ungefarliga": false
+    }
+  ],
+  "parter": [
+    {
+      "namn": "Testbyrån Alfa & Partner AB",
+      "organisationsnummer": "000000-0001",
+      "roll": "Hyresgästen",
+      "kallutdrag": "Testbyrån Alfa & Partner AB, org.nr 000000-0001, nedan kallad Hyresgästen",
+      "fil": "AP-TEST-017_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "namn": "Fastighets AB Testkvarteret",
+      "organisationsnummer": "000000-0117",
+      "roll": "Hyresvärden",
+      "kallutdrag": "Fastighets AB Testkvarteret, org.nr 000000-0117, nedan kallad Hyresvärden",
+      "fil": "AP-TEST-017_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "datum": [
+    {
+      "typ": "avtalsstart",
+      "datum": "2023-10-01",
+      "kallutdrag": "Hyrestiden löper från 2023-10-01",
+      "fil": "AP-TEST-017_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "avtalsslut",
+      "datum": "2026-09-30",
+      "kallutdrag": "till 2026-09-30",
+      "fil": "AP-TEST-017_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "villkor": [
+    {
+      "typ": "uppsägningstid",
+      "varde": 9,
+      "enhet": "månader",
+      "kallutdrag": "Uppsägning ska ske skriftligen minst nio månader före hyrestidens utgång",
+      "fil": "AP-TEST-017_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "förlängningsvillkor",
+      "varde": 3,
+      "enhet": "år",
+      "automatisk_forlangning": true,
+      "kallutdrag": "I annat fall är avtalet förlängt med tre år för varje gång",
+      "fil": "AP-TEST-017_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "priser": [
+    {
+      "typ": "hyra",
+      "benamning": "Bashyra",
+      "belopp": 1260000,
+      "valuta": "SEK",
+      "enhet": "år",
+      "baspris": true,
+      "personbundet": false,
+      "kallutdrag": "Bashyran är 1 260 000 kronor per år",
+      "fil": "AP-TEST-017_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "indexvillkor": [
+    {
+      "indexserie": "Konsumentprisindex (KPI)",
+      "basmanad": "2022-10",
+      "regleringstidpunkt": "01-01",
+      "frekvens": "årligen",
+      "far_sankas": false,
+      "kallutdrag": "Hyran regleras årligen den 1 januari med förändringen i konsumentprisindex (KPI) med oktober 2022 som bastal. Hyran kan aldrig sättas lägre än bashyran",
+      "fil": "AP-TEST-017_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "saknas": [],
+  "galler_efter_tillagg": null,
+  "namn_som_ska_maskeras": [],
+  "kommentar": null
+}

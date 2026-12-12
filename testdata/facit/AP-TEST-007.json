@@ -1,0 +1,124 @@
+{
+  "avtals_id": "AP-TEST-007",
+  "syntetiskt": true,
+  "titel": "Underkonsultavtal konstruktion",
+  "kategori": "Underkonsultavtal",
+  "kategori_sparrad": false,
+  "forvantad_kanslighetsniva": 1,
+  "svarigheter": [
+    "index_k21",
+    "datumformat_text"
+  ],
+  "filer": [
+    {
+      "fil": "AP-TEST-007_huvudavtal.pdf",
+      "typ": "huvudavtal",
+      "format": "pdf",
+      "skannad": false,
+      "sidor": 2,
+      "sidnummer_ungefarliga": false
+    }
+  ],
+  "parter": [
+    {
+      "namn": "Testbyrån Alfa & Partner AB",
+      "organisationsnummer": "000000-0001",
+      "roll": "Beställaren",
+      "kallutdrag": "Testbyrån Alfa & Partner AB, org.nr 000000-0001, nedan kallad Beställaren",
+      "fil": "AP-TEST-007_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "namn": "Provkonstruktion Ingenjörer AB",
+      "organisationsnummer": "000000-0107",
+      "roll": "Underkonsulten",
+      "kallutdrag": "Provkonstruktion Ingenjörer AB, org.nr 000000-0107, nedan kallad Underkonsulten",
+      "fil": "AP-TEST-007_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "datum": [
+    {
+      "typ": "avtalsstart",
+      "datum": "2025-02-01",
+      "kallutdrag": "Avtalet gäller från 1 februari 2025",
+      "fil": "AP-TEST-007_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "avtalsslut",
+      "datum": "2026-01-31",
+      "kallutdrag": "till 31 januari 2026",
+      "fil": "AP-TEST-007_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "villkor": [
+    {
+      "typ": "uppsägningstid",
+      "varde": 2,
+      "enhet": "månader",
+      "kallutdrag": "Ömsesidig uppsägningstid är två månader",
+      "fil": "AP-TEST-007_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "priser": [
+    {
+      "typ": "timpris",
+      "benamning": "Ansvarig konstruktör",
+      "belopp": 1180,
+      "valuta": "SEK",
+      "enhet": "timme",
+      "baspris": true,
+      "personbundet": false,
+      "kallutdrag": "Ansvarig konstruktör 1 180 kronor per timme",
+      "fil": "AP-TEST-007_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "timpris",
+      "benamning": "Konstruktör",
+      "belopp": 960,
+      "valuta": "SEK",
+      "enhet": "timme",
+      "baspris": true,
+      "personbundet": false,
+      "kallutdrag": "Konstruktör 960 kronor per timme",
+      "fil": "AP-TEST-007_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "indexvillkor": [
+    {
+      "indexserie": "Konsultindex K21",
+      "basmanad": "2024-11",
+      "regleringstidpunkt": "01-01",
+      "frekvens": "årligen",
+      "aviseringskrav_dagar": 60,
+      "kallutdrag": "Arvodet indexregleras den 1 januari varje år enligt Konsultindex K21 med november 2024 som basmånad",
+      "fil": "AP-TEST-007_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "saknas": [],
+  "galler_efter_tillagg": null,
+  "namn_som_ska_maskeras": [],
+  "kommentar": null
+}

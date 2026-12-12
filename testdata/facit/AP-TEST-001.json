@@ -1,0 +1,162 @@
+{
+  "avtals_id": "AP-TEST-001",
+  "syntetiskt": true,
+  "titel": "Ramavtal arkitekttjänster",
+  "kategori": "Kund- och ramavtal",
+  "kategori_sparrad": false,
+  "forvantad_kanslighetsniva": 1,
+  "svarigheter": [
+    "datumformat_text",
+    "option",
+    "index_k21"
+  ],
+  "filer": [
+    {
+      "fil": "AP-TEST-001_huvudavtal.pdf",
+      "typ": "huvudavtal",
+      "format": "pdf",
+      "skannad": false,
+      "sidor": 2,
+      "sidnummer_ungefarliga": false
+    }
+  ],
+  "parter": [
+    {
+      "namn": "Testbyrån Alfa & Partner AB",
+      "organisationsnummer": "000000-0001",
+      "roll": "Konsulten",
+      "kallutdrag": "Testbyrån Alfa & Partner AB, org.nr 000000-0001, nedan kallad Konsulten",
+      "fil": "AP-TEST-001_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "namn": "Testköpings kommun",
+      "organisationsnummer": "000000-0101",
+      "roll": "Beställaren",
+      "kallutdrag": "Testköpings kommun, org.nr 000000-0101, nedan kallad Beställaren",
+      "fil": "AP-TEST-001_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "datum": [
+    {
+      "typ": "avtalsstart",
+      "datum": "2025-03-01",
+      "kallutdrag": "Avtalet gäller från och med 1 mars 2025",
+      "fil": "AP-TEST-001_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "avtalsslut",
+      "datum": "2027-02-28",
+      "kallutdrag": "till och med 28 februari 2027",
+      "fil": "AP-TEST-001_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "villkor": [
+    {
+      "typ": "optionsvillkor",
+      "varde": 1,
+      "enhet": "år",
+      "antal_tillfallen": 2,
+      "senast_dagar_fore": 90,
+      "kallutdrag": "Beställaren har rätt att förlänga avtalet med ett år i taget, vid högst två tillfällen. Begäran om förlängning ska lämnas skriftligen senast 90 dagar före avtalstidens utgång",
+      "fil": "AP-TEST-001_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "uppsägningstid",
+      "varde": 6,
+      "enhet": "månader",
+      "kallutdrag": "Avtalet kan sägas upp av endera parten med sex månaders skriftlig uppsägningstid",
+      "fil": "AP-TEST-001_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "aviseringskrav",
+      "varde": 30,
+      "enhet": "dagar",
+      "kallutdrag": "Konsulten ska avisera nya priser skriftligen senast 30 dagar före regleringstidpunkten",
+      "fil": "AP-TEST-001_huvudavtal.pdf",
+      "sidor": [
+        2
+      ]
+    }
+  ],
+  "priser": [
+    {
+      "typ": "timpris",
+      "benamning": "Ansvarig arkitekt",
+      "belopp": 1250,
+      "valuta": "SEK",
+      "enhet": "timme",
+      "baspris": true,
+      "personbundet": false,
+      "kallutdrag": "Ansvarig arkitekt: 1 250 kronor per timme",
+      "fil": "AP-TEST-001_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "timpris",
+      "benamning": "Handläggande arkitekt",
+      "belopp": 1080,
+      "valuta": "SEK",
+      "enhet": "timme",
+      "baspris": true,
+      "personbundet": false,
+      "kallutdrag": "Handläggande arkitekt: 1 080 kronor per timme",
+      "fil": "AP-TEST-001_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "timpris",
+      "benamning": "Biträdande arkitekt",
+      "belopp": 890,
+      "valuta": "SEK",
+      "enhet": "timme",
+      "baspris": true,
+      "personbundet": false,
+      "kallutdrag": "Biträdande arkitekt: 890 kronor per timme",
+      "fil": "AP-TEST-001_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "indexvillkor": [
+    {
+      "indexserie": "Konsultindex K21",
+      "basmanad": "2024-10",
+      "regleringstidpunkt": "01-01",
+      "frekvens": "årligen",
+      "forsta_reglering": "2026-01-01",
+      "aviseringskrav_dagar": 30,
+      "kallutdrag": "Timpriserna regleras årligen den 1 januari med förändringen i Konsultindex K21. Basmånad är oktober 2024. Första reglering sker den 1 januari 2026",
+      "fil": "AP-TEST-001_huvudavtal.pdf",
+      "sidor": [
+        2
+      ]
+    }
+  ],
+  "saknas": [],
+  "galler_efter_tillagg": null,
+  "namn_som_ska_maskeras": [],
+  "kommentar": null
+}

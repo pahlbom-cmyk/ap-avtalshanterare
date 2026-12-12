@@ -1,0 +1,105 @@
+{
+  "avtals_id": "AP-TEST-020",
+  "syntetiskt": true,
+  "titel": "Serviceavtal lokalvård",
+  "kategori": "Övriga avtal",
+  "kategori_sparrad": false,
+  "forvantad_kanslighetsniva": 1,
+  "svarigheter": [
+    "word",
+    "tillsvidare",
+    "fast_arlig_upprakning"
+  ],
+  "filer": [
+    {
+      "fil": "AP-TEST-020_huvudavtal.docx",
+      "typ": "huvudavtal",
+      "format": "docx",
+      "skannad": false,
+      "sidor": 1,
+      "sidnummer_ungefarliga": true
+    }
+  ],
+  "parter": [
+    {
+      "namn": "Testbyrån Alfa & Partner AB",
+      "organisationsnummer": "000000-0001",
+      "roll": "Kunden",
+      "kallutdrag": "Testbyrån Alfa & Partner AB, org.nr 000000-0001, nedan kallad Kunden",
+      "fil": "AP-TEST-020_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "namn": "Renexempel Lokalvård AB",
+      "organisationsnummer": "000000-0120",
+      "roll": "Leverantören",
+      "kallutdrag": "Renexempel Lokalvård AB, org.nr 000000-0120, nedan kallad Leverantören",
+      "fil": "AP-TEST-020_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "datum": [
+    {
+      "typ": "avtalsstart",
+      "datum": "2025-02-01",
+      "kallutdrag": "Avtalet gäller från 1 februari 2025",
+      "fil": "AP-TEST-020_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "villkor": [
+    {
+      "typ": "uppsägningstid",
+      "varde": 3,
+      "enhet": "månader",
+      "kallutdrag": "Uppsägningstiden är tre månader",
+      "fil": "AP-TEST-020_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "övrigt",
+      "beskrivning": "fast årlig uppräkning",
+      "varde": 2.5,
+      "enhet": "procent per år",
+      "regleringstidpunkt": "02-01",
+      "forsta_reglering": "2026-02-01",
+      "kallutdrag": "Priset räknas upp med 2,5 procent den 1 februari varje år, första gången 2026",
+      "fil": "AP-TEST-020_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "priser": [
+    {
+      "typ": "abonnemang",
+      "benamning": "Lokalvård",
+      "belopp": 18750,
+      "valuta": "SEK",
+      "enhet": "månad",
+      "baspris": true,
+      "personbundet": false,
+      "kallutdrag": "Priset är 18 750 kronor per månad",
+      "fil": "AP-TEST-020_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "indexvillkor": [],
+  "saknas": [
+    "avtalsslut",
+    "indexvillkor"
+  ],
+  "galler_efter_tillagg": null,
+  "namn_som_ska_maskeras": [],
+  "kommentar": null
+}

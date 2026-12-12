@@ -29,7 +29,7 @@ Status: utkast 1. Ägare: projektägare på A&P (namnges). Beslut loggas i `docs
 | 0.2 | Ej påbörjad | |
 | 0.3 | Utkast klart, 13 öppna frågor till A&P | `docs/datamodell.md` |
 | 0.4 | Utkast klart, 7 frågor till A&P. Hotbilden är en risklista, inte en fullständig hotmodell. | `docs/adr/ADR-002-behorighet-och-fillagring.md` |
-| 0.5 | Ej påbörjad | |
+| 0.5 | Klar 2026-12-12 | 20 syntetiska avtal (21 filer) med facit i `testdata/`. Skapas av `tools/generate_testdata.py`. Två filer är skannade bilder utan textlager. Avvikelse: inget källutdrag går över en sidbrytning, se `testdata/README.md`. |
 | 0.6 | Ej påbörjad | |
 
 ## Etapp 1 – Grundläggande avtalshantering

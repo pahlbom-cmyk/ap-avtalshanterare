@@ -1,0 +1,112 @@
+{
+  "avtals_id": "AP-TEST-009",
+  "syntetiskt": true,
+  "titel": "Underkonsultavtal brandskydd",
+  "kategori": "Underkonsultavtal",
+  "kategori_sparrad": false,
+  "forvantad_kanslighetsniva": 1,
+  "svarigheter": [
+    "undantag_i_bilaga",
+    "villkor_pa_flera_sidor"
+  ],
+  "filer": [
+    {
+      "fil": "AP-TEST-009_huvudavtal.pdf",
+      "typ": "huvudavtal",
+      "format": "pdf",
+      "skannad": false,
+      "sidor": 2,
+      "sidnummer_ungefarliga": false
+    }
+  ],
+  "parter": [
+    {
+      "namn": "Testbyrån Alfa & Partner AB",
+      "organisationsnummer": "000000-0001",
+      "roll": "Beställaren",
+      "kallutdrag": "Testbyrån Alfa & Partner AB, org.nr 000000-0001, nedan kallad Beställaren",
+      "fil": "AP-TEST-009_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "namn": "Brandprov Rådgivning AB",
+      "organisationsnummer": "000000-0109",
+      "roll": "Underkonsulten",
+      "kallutdrag": "Brandprov Rådgivning AB, org.nr 000000-0109, nedan kallad Underkonsulten",
+      "fil": "AP-TEST-009_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "datum": [
+    {
+      "typ": "avtalsstart",
+      "datum": "2025-08-01",
+      "kallutdrag": "Avtalet gäller från den 1 augusti 2025",
+      "fil": "AP-TEST-009_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "avtalsslut",
+      "datum": "2027-07-31",
+      "kallutdrag": "till den 31 juli 2027",
+      "fil": "AP-TEST-009_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "villkor": [
+    {
+      "typ": "uppsägningstid",
+      "varde": 3,
+      "enhet": "månader",
+      "galler": "från och med andra avtalsåret",
+      "kallutdrag": "Uppsägningstiden är tre månader för båda parter, om inte annat följer av bilaga 1",
+      "fil": "AP-TEST-009_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "uppsägningstid",
+      "varde": 1,
+      "enhet": "månader",
+      "galler": "första avtalsåret",
+      "undantag_fran_huvudtext": true,
+      "kallutdrag": "Under det första avtalsåret är uppsägningstiden i stället en månad",
+      "fil": "AP-TEST-009_huvudavtal.pdf",
+      "sidor": [
+        2
+      ]
+    }
+  ],
+  "priser": [
+    {
+      "typ": "timpris",
+      "benamning": "Brandkonsult",
+      "belopp": 1090,
+      "valuta": "SEK",
+      "enhet": "timme",
+      "baspris": true,
+      "personbundet": false,
+      "kallutdrag": "Brandkonsult 1 090 kronor per timme",
+      "fil": "AP-TEST-009_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "indexvillkor": [],
+  "saknas": [
+    "indexvillkor"
+  ],
+  "galler_efter_tillagg": null,
+  "namn_som_ska_maskeras": [],
+  "kommentar": "Uppsägningstiden i huvudtexten ändras av bilagan flera sidor senare. Båda ska hittas."
+}

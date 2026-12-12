@@ -1,0 +1,138 @@
+{
+  "avtals_id": "AP-TEST-004",
+  "syntetiskt": true,
+  "titel": "Ramavtal gestaltning och rådgivning",
+  "kategori": "Kund- och ramavtal",
+  "kategori_sparrad": false,
+  "forvantad_kanslighetsniva": 1,
+  "svarigheter": [
+    "word",
+    "datumformat_punkt",
+    "automatisk_forlangning",
+    "index_med_tak"
+  ],
+  "filer": [
+    {
+      "fil": "AP-TEST-004_huvudavtal.docx",
+      "typ": "huvudavtal",
+      "format": "docx",
+      "skannad": false,
+      "sidor": 2,
+      "sidnummer_ungefarliga": true
+    }
+  ],
+  "parter": [
+    {
+      "namn": "Testbyrån Alfa & Partner AB",
+      "organisationsnummer": "000000-0001",
+      "roll": "Leverantören",
+      "kallutdrag": "Testbyrån Alfa & Partner AB, org.nr 000000-0001, nedan kallad Leverantören",
+      "fil": "AP-TEST-004_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "namn": "Statliga Exempelverket",
+      "organisationsnummer": "000000-0104",
+      "roll": "Beställaren",
+      "kallutdrag": "Statliga Exempelverket, org.nr 000000-0104, nedan kallad Beställaren",
+      "fil": "AP-TEST-004_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "datum": [
+    {
+      "typ": "avtalsstart",
+      "datum": "2025-06-01",
+      "kallutdrag": "Avtalet träder i kraft 01.06.2025",
+      "fil": "AP-TEST-004_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "avtalsslut",
+      "datum": "2027-05-31",
+      "kallutdrag": "gäller till 31.05.2027",
+      "fil": "AP-TEST-004_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "villkor": [
+    {
+      "typ": "förlängningsvillkor",
+      "varde": 12,
+      "enhet": "månader",
+      "automatisk_forlangning": true,
+      "kallutdrag": "Om avtalet inte sägs upp senast nio månader före avtalstidens utgång förlängs det automatiskt med tolv månader i taget",
+      "fil": "AP-TEST-004_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "uppsägningstid",
+      "varde": 9,
+      "enhet": "månader",
+      "kallutdrag": "Om avtalet inte sägs upp senast nio månader före avtalstidens utgång förlängs det automatiskt med tolv månader i taget",
+      "fil": "AP-TEST-004_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "priser": [
+    {
+      "typ": "timpris",
+      "benamning": "Nivå 1 Expert",
+      "belopp": 1395,
+      "valuta": "SEK",
+      "enhet": "timme",
+      "baspris": true,
+      "personbundet": false,
+      "kallutdrag": "Nivå 1 Expert: 1 395 kr/tim",
+      "fil": "AP-TEST-004_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "timpris",
+      "benamning": "Nivå 2 Senior",
+      "belopp": 1190,
+      "valuta": "SEK",
+      "enhet": "timme",
+      "baspris": true,
+      "personbundet": false,
+      "kallutdrag": "Nivå 2 Senior: 1 190 kr/tim",
+      "fil": "AP-TEST-004_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "indexvillkor": [
+    {
+      "indexserie": "Konsultindex K21",
+      "basmanad": "2025-01",
+      "regleringstidpunkt": "04-01",
+      "frekvens": "årligen",
+      "tak_procent": 3,
+      "aviseringskrav_dagar": 45,
+      "kallutdrag": "Priserna justeras en gång per år den 1 april i enlighet med Konsultindex K21, med januari 2025 som basmånad. Justeringen får inte överstiga 3 procent per år",
+      "fil": "AP-TEST-004_huvudavtal.docx",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "saknas": [],
+  "galler_efter_tillagg": null,
+  "namn_som_ska_maskeras": [],
+  "kommentar": null
+}

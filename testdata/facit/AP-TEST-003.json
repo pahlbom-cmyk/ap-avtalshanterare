@@ -1,0 +1,134 @@
+{
+  "avtals_id": "AP-TEST-003",
+  "syntetiskt": true,
+  "titel": "Konsultavtal förvaltningsuppdrag",
+  "kategori": "Kund- och ramavtal",
+  "kategori_sparrad": false,
+  "forvantad_kanslighetsniva": 1,
+  "svarigheter": [
+    "tillaggsavtal_andrar_pris",
+    "tillaggsavtal_forlanger"
+  ],
+  "filer": [
+    {
+      "fil": "AP-TEST-003_huvudavtal.pdf",
+      "typ": "huvudavtal",
+      "format": "pdf",
+      "skannad": false,
+      "sidor": 1,
+      "sidnummer_ungefarliga": false
+    },
+    {
+      "fil": "AP-TEST-003_tillagg-1.pdf",
+      "typ": "tilläggsavtal",
+      "format": "pdf",
+      "skannad": false,
+      "sidor": 1,
+      "sidnummer_ungefarliga": false
+    }
+  ],
+  "parter": [
+    {
+      "namn": "Testbyrån Alfa & Partner AB",
+      "organisationsnummer": "000000-0001",
+      "roll": "Konsulten",
+      "kallutdrag": "Testbyrån Alfa & Partner AB, org.nr 000000-0001, nedan kallad Konsulten",
+      "fil": "AP-TEST-003_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "namn": "Kommunala Provbostäder AB",
+      "organisationsnummer": "000000-0103",
+      "roll": "Beställaren",
+      "kallutdrag": "Kommunala Provbostäder AB, org.nr 000000-0103, nedan kallad Beställaren",
+      "fil": "AP-TEST-003_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "datum": [
+    {
+      "typ": "avtalsstart",
+      "datum": "2024-01-01",
+      "kallutdrag": "Avtalet löper från den 1 januari 2024",
+      "fil": "AP-TEST-003_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "avtalsslut",
+      "datum": "2026-12-31",
+      "kallutdrag": "till den 31 december 2026",
+      "fil": "AP-TEST-003_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "avtalsslut",
+      "datum": "2027-12-31",
+      "kallutdrag": "Avtalstiden förlängs till och med den 31 december 2027",
+      "fil": "AP-TEST-003_tillagg-1.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "villkor": [
+    {
+      "typ": "uppsägningstid",
+      "varde": 4,
+      "enhet": "månader",
+      "kallutdrag": "Vardera parten kan säga upp avtalet med fyra månaders uppsägningstid",
+      "fil": "AP-TEST-003_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "priser": [
+    {
+      "typ": "timpris",
+      "benamning": "Samtliga kompetenskategorier",
+      "belopp": 1050,
+      "valuta": "SEK",
+      "enhet": "timme",
+      "baspris": true,
+      "personbundet": false,
+      "kallutdrag": "Ersättning utgår med 1 050 kronor per timme för samtliga kompetenskategorier",
+      "fil": "AP-TEST-003_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "timpris",
+      "benamning": "Samtliga kompetenskategorier",
+      "belopp": 1120,
+      "valuta": "SEK",
+      "enhet": "timme",
+      "baspris": true,
+      "personbundet": false,
+      "kallutdrag": "Från och med den 1 januari 2026 ska ersättningen vara 1 120 kronor per timme",
+      "galler_fran": "2026-01-01",
+      "fil": "AP-TEST-003_tillagg-1.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "indexvillkor": [],
+  "saknas": [],
+  "galler_efter_tillagg": {
+    "avtalsslut": "2027-12-31",
+    "timpris_fran_2026-01-01": 1120,
+    "timpris_fore_2026-01-01": 1050,
+    "uppsagningstid_manader": 4
+  },
+  "namn_som_ska_maskeras": [],
+  "kommentar": null
+}

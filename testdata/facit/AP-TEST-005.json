@@ -1,0 +1,113 @@
+{
+  "avtals_id": "AP-TEST-005",
+  "syntetiskt": true,
+  "titel": "Uppdragsavtal detaljplanestöd",
+  "kategori": "Kund- och ramavtal",
+  "kategori_sparrad": false,
+  "forvantad_kanslighetsniva": 1,
+  "svarigheter": [
+    "skannad",
+    "datumformat_snedstreck"
+  ],
+  "filer": [
+    {
+      "fil": "AP-TEST-005_huvudavtal.pdf",
+      "typ": "huvudavtal",
+      "format": "pdf",
+      "skannad": true,
+      "sidor": 1,
+      "sidnummer_ungefarliga": false
+    }
+  ],
+  "parter": [
+    {
+      "namn": "Testbyrån Alfa & Partner AB",
+      "organisationsnummer": "000000-0001",
+      "roll": "Konsulten",
+      "kallutdrag": "Testbyrån Alfa & Partner AB, org.nr 000000-0001, nedan kallad Konsulten",
+      "fil": "AP-TEST-005_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "namn": "Testkvarteret Utveckling AB",
+      "organisationsnummer": "000000-0105",
+      "roll": "Beställaren",
+      "kallutdrag": "Testkvarteret Utveckling AB, org.nr 000000-0105, nedan kallad Beställaren",
+      "fil": "AP-TEST-005_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "datum": [
+    {
+      "typ": "avtalsstart",
+      "datum": "2025-09-01",
+      "kallutdrag": "Uppdraget gäller från 1/9 2025",
+      "fil": "AP-TEST-005_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "avtalsslut",
+      "datum": "2026-08-31",
+      "kallutdrag": "till 31/8 2026",
+      "fil": "AP-TEST-005_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "villkor": [
+    {
+      "typ": "uppsägningstid",
+      "varde": 30,
+      "enhet": "dagar",
+      "kallutdrag": "Avtalet kan sägas upp med 30 dagars varsel",
+      "fil": "AP-TEST-005_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "priser": [
+    {
+      "typ": "timpris",
+      "benamning": "Uppdragsansvarig",
+      "belopp": 1310,
+      "valuta": "SEK",
+      "enhet": "timme",
+      "baspris": true,
+      "personbundet": false,
+      "kallutdrag": "Uppdragsansvarig 1 310 kr per timme",
+      "fil": "AP-TEST-005_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "timpris",
+      "benamning": "Planarkitekt",
+      "belopp": 1020,
+      "valuta": "SEK",
+      "enhet": "timme",
+      "baspris": true,
+      "personbundet": false,
+      "kallutdrag": "Planarkitekt 1 020 kr per timme",
+      "fil": "AP-TEST-005_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "indexvillkor": [],
+  "saknas": [
+    "indexvillkor"
+  ],
+  "galler_efter_tillagg": null,
+  "namn_som_ska_maskeras": [],
+  "kommentar": null
+}

@@ -1,0 +1,102 @@
+{
+  "avtals_id": "AP-TEST-014",
+  "syntetiskt": true,
+  "titel": "Företagsavtal mobiltelefoni",
+  "kategori": "Leverantörsavtal",
+  "kategori_sparrad": false,
+  "forvantad_kanslighetsniva": 1,
+  "svarigheter": [
+    "overgar_till_tillsvidare",
+    "pris_per_enhet"
+  ],
+  "filer": [
+    {
+      "fil": "AP-TEST-014_huvudavtal.pdf",
+      "typ": "huvudavtal",
+      "format": "pdf",
+      "skannad": false,
+      "sidor": 1,
+      "sidnummer_ungefarliga": false
+    }
+  ],
+  "parter": [
+    {
+      "namn": "Testbyrån Alfa & Partner AB",
+      "organisationsnummer": "000000-0001",
+      "roll": "Kunden",
+      "kallutdrag": "Testbyrån Alfa & Partner AB, org.nr 000000-0001, nedan kallad Kunden",
+      "fil": "AP-TEST-014_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "namn": "Exempeltelefoni AB",
+      "organisationsnummer": "000000-0114",
+      "roll": "Operatören",
+      "kallutdrag": "Exempeltelefoni AB, org.nr 000000-0114, nedan kallad Operatören",
+      "fil": "AP-TEST-014_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "datum": [
+    {
+      "typ": "avtalsstart",
+      "datum": "2025-03-17",
+      "kallutdrag": "Avtalet gäller i 24 månader från 17 mars 2025",
+      "fil": "AP-TEST-014_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "villkor": [
+    {
+      "typ": "löptid",
+      "varde": 24,
+      "enhet": "månader",
+      "kallutdrag": "Avtalet gäller i 24 månader från 17 mars 2025",
+      "fil": "AP-TEST-014_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    },
+    {
+      "typ": "uppsägningstid",
+      "varde": 1,
+      "enhet": "månader",
+      "galler": "efter bindningstiden",
+      "kallutdrag": "Efter bindningstiden löper avtalet tills vidare med en månads uppsägningstid",
+      "fil": "AP-TEST-014_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "priser": [
+    {
+      "typ": "abonnemang",
+      "benamning": "Mobilabonnemang",
+      "belopp": 249,
+      "valuta": "SEK",
+      "enhet": "månad per abonnemang",
+      "baspris": true,
+      "personbundet": false,
+      "kallutdrag": "Månadsavgiften är 249 kronor per abonnemang",
+      "fil": "AP-TEST-014_huvudavtal.pdf",
+      "sidor": [
+        1
+      ]
+    }
+  ],
+  "indexvillkor": [],
+  "saknas": [
+    "avtalsslut_uttryckligt",
+    "indexvillkor"
+  ],
+  "galler_efter_tillagg": null,
+  "namn_som_ska_maskeras": [],
+  "kommentar": null
+}
