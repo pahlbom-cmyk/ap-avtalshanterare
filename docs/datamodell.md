@@ -247,7 +247,7 @@ Uppgifter som inte är ett datum eller ett pris men som styr beräkningar.
 | Avtalsversion | Uppslag | |
 | Typ | Val: timpris, fast arvode, abonnemang, hyra, premie, annat | |
 | Benämning | Text | Rollnamn eller tjänst, till exempel "Seniorkonsult". **Aldrig ett personnamn.** |
-| Personbundet | Ja/nej | Ja när avtalet knyter priset till en namngiven person. Namnet lagras inte i registret. Det finns bara i källdokumentet. |
+| Personbundet | Ja/nej | Priser är i första hand bundna till en roll, och rollen är i sin tur tilldelad en person. Registret lagrar rollen. Vem som har rollen lagras inte. Fältet sätts till ja i undantagsfall, när avtalet anger ett pris direkt för en namngiven person utan roll. Namnet finns då bara i källdokumentet. |
 | Belopp | Decimaltal | Exklusive moms |
 | Valuta | Val | SEK som förval |
 | Enhet | Val: timme, månad, år, styck | |
@@ -408,7 +408,7 @@ Frågor om behörighet och loggning finns i ADR-002.
 | # | Svar | Konsekvens |
 |---|---|---|
 | 1 | A&P lyder inte under offentlighetsprincipen. | Arkivregler för allmänna handlingar gäller inte. Lagringstid efter avtalsslut är fortfarande obesvarad och är A&P:s eget beslut. |
-| 4 | Ja, priser är i vissa fall knutna till namngivna personer. | Fältet Personbundet har lagts till på Pris. Namn lagras inte i registret och maskeras i källutdrag. |
+| 4 | Priser är i första hand bundna till en roll, och rollen är tilldelad en person (preciserat 2026-12-12). | Pris registreras per roll. Tilldelningen av roll till person lagras inte i registret. Fältet Personbundet finns kvar för undantagsfall. Personnamn maskeras i källutdrag. |
 | 7 | Nej, godkännaren behöver inte vara en annan person. | Ingen tvåhandsregel. Modellen är oförändrad. Granskningshändelsen visar ändå vem som registrerade och vem som godkände. |
 | 9 | Enskilda avrop hanteras i en annan process. | Avrop ligger utanför systemet. Ingen koppling mellan avtal behövs. |
 
