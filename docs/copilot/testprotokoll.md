@@ -84,8 +84,8 @@ Redovisa också resultatet uppdelat, eftersom ett bra genomsnitt kan dölja en g
 
 | Grupp | Filer | Andel rätt | Kommentar |
 |---|---|---|---|
-| PDF med textlager | 12 | | |
-| Word | 5 | | |
+| PDF med textlager | 13 | | |
+| Word | 4 | | |
 | Skannad PDF | 2 | | |
 | Avtal med index | 5 | | |
 
