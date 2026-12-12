@@ -414,6 +414,42 @@ Frågor om behörighet och loggning finns i ADR-002.
 
 Frågorna 2, 3, 5, 6, 8 och 10–13 är inte besvarade.
 
+## Tillägg 2026-12-12: ramavtal under LOU som dokumentpaket
+
+Uppgift från A&P 2026-12-12. Förslaget nedan är inte infört i tabellerna ovan. Det förs in när A&P har bekräftat det och exempelavtal har granskats.
+
+**Så ser avtalen ut.** Ett ramavtal under LOU består ofta av tre delar:
+
+| Del | Innehåll |
+|---|---|
+| Beställarens förfrågan (anbudsinbjudan) | Krav, bland annat kravnivå per roll, och avtalsvillkor |
+| A&P:s anbud | Resurser, roller, priser, referenser, CV, övriga åtaganden, eventuella underkonsulter och medsökande |
+| Det signerade kontraktet | Ofta kort. Hänvisar till övriga handlingar. |
+
+**Vad A&P vill.**
+
+- CV och andra personuppgifter ska inte lagras i tjänsten.
+- Kravnivån för en roll ska gå att hitta.
+- Villkoren för byte av personal ska gå att hitta.
+- Personliga referenser och hur en roll uppfylls, till exempel vid byte av personal, hanteras manuellt vid sidan av.
+
+**Konsekvenser för modellen (förslag).**
+
+| Ändring | Motiv |
+|---|---|
+| Dokument får fältet *Dokumenttyp*: förfrågan, anbud, kontrakt, bilaga, övrigt. | Ett avtal är ett paket av handlingar, inte en fil. |
+| Dokument får fältet *Rangordning* (heltal). | Handlingarna säger ofta emot varandra, och kontraktet anger vilken som gäller först. Granskaren behöver se det när två förslag krockar. Systemet avgör inte själv vad som gäller. |
+| Villkor får två nya typer: *krav på roll* och *byte av personal*. | Det A&P vill kunna hitta. |
+| Ny tabell *Avtalsroll*: rollnamn, kravnivå (text), källa. Pris och villkoret *krav på roll* pekar på rollen. | Kopplar ihop roll, krav och pris. Lagrar aldrig vem som har rollen. |
+| CV-bilagor laddas inte upp. Om anbudet är en enda fil med CV i, ska extraktionen hoppa över de sidorna. | Dataminimering. |
+
+**Öppna punkter.**
+
+- Om hela anbudet läggs i SharePoint följer CV med i filen, även om inget extraheras ur dem. Antingen laddas anbudet upp utan CV-bilagor, eller så accepteras att filen innehåller dem. Det är ett beslut för A&P och ska in i DPIA (arbetspaket 0.6).
+- Referenser i anbud innehåller ofta namn på kontaktpersoner hos tidigare kunder. Samma fråga gäller dem.
+- Testdatan i `testdata/` saknar ett avtal som består av förfrågan, anbud och kontrakt med hänvisningar mellan handlingarna. Ett sådant testfall ska läggas till.
+- Avtalsvillkoren står ofta i förfrågan, inte i kontraktet. Extraktionen måste alltså läsa alla tre delarna, och paketen kan bli långa.
+
 ## Att ompröva när systemet växer
 
 - **Avrop under ramavtal** ligger utanför systemet enligt A&P:s beslut. Om det ändras krävs en koppling mellan avtal.
