@@ -36,7 +36,8 @@ Status: utkast 1. Ägare: projektägare på A&P (namnges). Beslut loggas i `docs
 
 - Ingen Azure-prenumeration nu. Arbetspaket 1.3 och AI-delen av 1.4 skjuts upp. Övriga arbetspaket byggs först. A&P behöver ta ställning till om Grind 1 ska delas.
 - Beräkningskoden körs i Dataverse och all körbar kod skrivs i C#.
-- Frister som infaller på helg flyttas till närmast föregående vardag.
+- Frister som infaller på helg, helgdag eller klämdag flyttas till närmast föregående arbetsdag. Reglerna står i `docs/systemdesign.md`.
+- Påminnelser går till avtalets ansvarige och till avtalsadministratörerna.
 
 ## Etapp 1 – Grundläggande avtalshantering
 
@@ -54,7 +55,12 @@ Mål: ett gemensamt, behörighetsstyrt avtalsregister med AI-inläsning som krä
 | 1.8 | Dashboard | Åtgärder inom 30/60/90 dagar, kommande avtalsslut, öppna och avslutade åtgärder med ansvarig. |
 | 1.9 | Auditlogg | Alla läsningar av känsliga avtal och alla godkännanden loggas. |
 
-**Grind 1:** Alla acceptanskriterier uppfyllda. Behörighetstest godkänt av A&P:s IT/säkerhet. Säkerhetsgranskning av extraktionen (felkällor, OCR-fel) dokumenterad. Driftdokumentation klar.
+**Grind 1 är delad (beslut A&P 2026-12-13).**
+
+- **Grind 1a – drift utan AI-inläsning.** Arbetspaket 1.1, 1.2, 1.4 (manuellt registrerade värden), 1.5, 1.6, 1.7, 1.8 och 1.9 uppfyller sina acceptanskriterier. Behörighetstest godkänt av A&P:s IT/säkerhet. Driftdokumentation klar. Därefter kan systemet tas i drift med manuell registrering.
+- **Grind 1b – AI-inläsning.** Arbetspaket 1.3 och AI-delen av 1.4. Kräver beslut om Azure. Säkerhetsgranskning av extraktionen dokumenterad.
+
+Ursprunglig formulering av **Grind 1:** Alla acceptanskriterier uppfyllda. Behörighetstest godkänt av A&P:s IT/säkerhet. Säkerhetsgranskning av extraktionen (felkällor, OCR-fel) dokumenterad. Driftdokumentation klar.
 
 ## Etapp 2 – K21 och ekonomisk bevakning
 

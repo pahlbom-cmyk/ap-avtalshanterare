@@ -458,8 +458,37 @@ A&P laddar upp anbudet med bilagor, så att det går att verifiera hur en roll u
 |---|---|
 | Avtalsarkivet kommer att innehålla CV. | Ett CV är en personuppgift även utan foto, eftersom det innehåller konsultens namn, utbildning och yrkeshistorik. Det ändrar inte A&P:s beslut, men behandlingen ska beskrivas i DPIA (arbetspaket 0.6) med ändamål, rättslig grund och lagringstid. |
 | Maskningen görs manuellt av A&P före uppladdning. | Systemet kontrollerar inte att den är gjord. En rutin och en kryssruta "bilagor är maskade" på Dokument föreslås. |
-| Inget extraheras ur CV. | Extraktionen hoppar över CV-sidor. Kravnivå per roll hämtas ur förfrågan, inte ur CV. |
+| Extraktion ur bilagor. | Ändrat 2026-12-13, se nedan. |
 | Känslighetsnivå. | Avtal vars filer innehåller CV bör övervägas för nivå Begränsad. Nivån sätts per avtal, inte per fil, så alla handlingar i avtalet får då samma nivå. **Fråga till A&P:** ska alla medarbetare kunna öppna anbud med kollegors CV? |
+
+**Preciserat av A&P 2026-12-13**
+
+- Även konsultens namn maskas i CV före uppladdning, utöver porträttfoto och namn på referenspersoner. Bilagorna blir då avidentifierade. De kan fortfarande gå att knyta till en person genom yrkeshistoriken, så behandlingen ska ändå beskrivas i DPIA.
+- Dokument får kryssrutan *Bilagor är maskade*. Den sätts av den som laddar upp och loggas med användare och tid.
+- Extraktionen får läsa bilagor som är markerade som maskade. Det är inte förbjudet att hämta uppgifter ur dem, till exempel hur en roll uppfylls.
+- Extraktionen läser inte ett dokument som innehåller bilagor men saknar markeringen. Det ger i stället en åtgärd till den som laddade upp. **[Bedömning]** – föreslås som skydd mot att omaskade CV läses av misstag. Kräver ett fält som anger om dokumentet har bilagor med personuppgifter.
+- Maskningen av personnamn som `[namn]` i källutdrag finns kvar som extra skydd.
+- Alla medarbetare har redan tillgång till anbuden. Ramavtal med maskade CV-bilagor kan därför ligga på nivå Normal.
+
+**Leverantörsavtal: antal och kostnader (A&P 2026-12-13).** Pris kompletteras så här:
+
+| Ändring | Kommentar |
+|---|---|
+| Nytt fält *Antal* (decimaltal) | Antal licenser, abonnemang eller enheter som priset gäller för. |
+| Nytt fält *Antal är rörligt* (ja/nej) | När antalet styrs av beställning och inte av avtalet, som i AP-TEST-014. |
+| Ny pristyp *finansiering* | Leasing och avbetalning, till exempel för kopiatorer. |
+| Enhet kompletteras med *kvartal* | Finns i testdatan men saknas i tabellen ovan. |
+| Beräknad årskostnad | Visas i dashboarden som belopp gånger antal, omräknat till år. Lagras inte. |
+
+Det besvarar öppen fråga 13 för leverantörsavtal. Avtalsvärde och budget för kundavtal är fortfarande öppet.
+
+**Övriga svar 2026-12-13**
+
+| # | Svar | Konsekvens |
+|---|---|---|
+| 5 | Påminnelser går till kundansvarig och avtalsadministratörerna. | Ingen ersättare behövs i modellen. Påminnelse får en rad per mottagare. |
+| 6 | Underlaget räcker, så länge beräkningen bara tidigarelägger en frist. | Regeln för beräknade datum står kvar, med det villkoret. |
+| 8 | Efter hand, så snart som möjligt. Cirka 100–150 avtal med två till nio års löptid. | Ingen massinläsning. |
 
 **Leverantörsavtal** (programvara, telefoni, kopiatorer med mera) ingår redan som egen kategori. Modellen har stöd för bindningstid, automatisk förlängning, uppsägningstid i dagar eller månader, och pris per månad, kvartal, år eller enhet. Fyra syntetiska leverantörsavtal finns i testdatan (AP-TEST-011 till 014). Det som saknas i modellen är antal licenser eller abonnemang per avtal, se öppen fråga 13.
 

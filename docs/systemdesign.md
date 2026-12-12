@@ -398,7 +398,41 @@ Vem som är förvaltare, och om det är A&P eller en partner, är inte bestämt 
 | 3 | En frist som infaller på en helg ska hanteras veckan innan. A&P vill också ha förvarning en och två månader innan. | **Regel:** om sista dag för en åtgärd infaller på en lördag, söndag eller helgdag flyttas den till närmast föregående vardag. Fristen flyttas alltid bakåt, aldrig framåt. Förvarning en och två månader innan täcks av påminnelserna 60 och 30 dagar före. Påminnelsen 90 dagar före ligger kvar tills A&P säger annat. Att helgdagar räknas på samma sätt som lördag och söndag är en tolkning som ska bekräftas. |
 | 6 | Förslag önskas. A&P kan sätta upp en egen adress för avtalspåminnelser. | **Förslag:** en delad brevlåda (funktionsbrevlåda) med den adress A&P föreslagit, `avtalspaminnelse@aop.se`. Flödenas tjänstekonto får rätt att skicka från den. Avtalsadministratörerna får läsrätt, så att svar på en påminnelse inte försvinner. Påminnelser i Teams skickas som chattmeddelande till den ansvarige. Om en delad brevlåda kräver egen licens är **[Osäkert]** och ska kontrolleras. |
 
-Frågorna 4, 5, 7 och 8 är inte besvarade.
+### Svar från A&P 2026-12-13
+
+| # | Svar | Konsekvens |
+|---|---|---|
+| 2 | A&P utreder Azure. | Oförändrat: arbetspaket 1.3 väntar. |
+| 3 | Helgdagar räknas som helg. Klämdagar räknas också: fredag efter en helgdag på torsdag, måndag före en helgdag på tisdag, och fredag före en helgdag på lördag. | Se [Kalenderregler för frister](#kalenderregler-för-frister). |
+| 4 | Beräknade datum behöver inte godkännas separat, så länge beräkningen bara tidigarelägger en frist. | Stämmer med modellen i dag: helgregeln flyttar bara bakåt. En framtida regel som kan flytta en frist framåt får inte införas utan att det beräknade datumet godkänns av en människa. Detta läggs som test i beräkningskoden: inget beräknat datum får ligga senare än det datum avtalet ger. |
+| 5 | Påminnelser går till kundansvarig och till avtalsadministratörerna. | Två mottagare per påminnelse: avtalets ansvarige och gruppen `AP-Avtal-Administrator`. Det löser frånvaro utan en särskild ersättare. Behörighetskontrollen i dataflöde 4 görs per mottagare. För avtal på nivå Begränsad innehåller påminnelsen ingen avtalsinformation, så som tidigare. |
+| 6 | Avsändaradressen godkänd. | Delad brevlåda `avtalspaminnelse@aop.se`. |
+| 7 | Befintliga avtal läggs in efter hand, men så snart som möjligt. | Ingen engångsinläsning behöver byggas. I steg 1 registreras de manuellt. |
+| 8 | Cirka 100–150 avtal. Avtalen löper mellan två och nio år. | Volymen är liten. Varken kö, dagligt jobb eller Dataverse-lagring är i närheten av någon gräns. **[Bedömning]** Långa löptider betyder att bevakningen ska klara återkommande händelser i många år, till exempel årlig prisjustering. Antal användare och sidantal per avtal är fortfarande inte besvarade. |
+| Grind 1 | Ja, Grind 1 delas. | Se `docs/etapp-plan.md`. |
+
+### Kalenderregler för frister
+
+Beslutade av A&P 2026-12-13. Reglerna ligger i beräkningskoden och ska ha handräknade testfall (CLAUDE.md regel 4).
+
+En dag är **inte arbetsdag** om den är:
+
+1. lördag eller söndag,
+2. helgdag,
+3. fredag, när torsdagen är helgdag,
+4. måndag, när tisdagen är helgdag,
+5. fredag, när lördagen är helgdag.
+
+Om sista dag för en åtgärd inte är arbetsdag flyttas den till närmast föregående arbetsdag. Fristen flyttas aldrig framåt.
+
+Påminnelser skickas 90, 60 och 30 dagar före den flyttade dagen.
+
+Att klargöra innan koden skrivs:
+
+- **Vilka dagar som är helgdagar.** Förslag: helgdagarna enligt lagen om allmänna helgdagar, samt midsommarafton, julafton och nyårsafton. De tre sista är inte helgdagar enligt lagen men behandlas ofta så. **[Bedömning]** – ska bekräftas av A&P.
+- **Källa för helgdagarna.** De räknas fram i koden, inklusive rörliga helgdagar som beror på påsken. Ingen extern tjänst anropas.
+- **Regel 3–5 kan ge flera lediga dagar i rad.** Koden går bakåt tills den hittar en arbetsdag.
+
 
 ### Följder av att Azure väntar
 

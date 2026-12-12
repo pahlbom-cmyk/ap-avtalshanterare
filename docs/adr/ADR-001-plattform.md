@@ -206,7 +206,9 @@ Om B väljs:
 | 8 | SharePoint är godkänt som fillagring. | ADR-002 ska utgå från filer i SharePoint och registret i Dataverse. Behörigheten ska styras från samma Entra-grupper på båda ställen och testas separat, inklusive sökning. Microsoft 365 Copilot används i tenanten (svar 2026-12-12), se ADR-002. |
 | 10 | Ja. I stort sett alla avtal är offentlig handling, och inga sekretessavtal hindrar. | Avtalstext får skickas till en språkmodell i Azure inom EU. De avtal som inte är offentliga behöver en känslighetsmarkering i datamodellen. |
 
-Antagande 2–6 och 9 är inte besvarade.
+Antagande 3 (delvis, 2026-12-13): cirka 100–150 avtal med två till nio års löptid. Sidantal är inte besvarat.
+
+Antagande 2, 4–6 och 9 är inte besvarade.
 
 ## Åtgärder
 
