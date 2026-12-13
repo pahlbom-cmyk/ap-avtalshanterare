@@ -60,6 +60,7 @@ Mål: ett gemensamt, behörighetsstyrt avtalsregister med AI-inläsning som krä
 | # | Status | Dokument |
 |---|---|---|
 | 1.2 | Påbörjad. Testplan och 55 automatiska tester skrivna. Testerna fallerar som avsett utan miljö och mot en oskyddad simulator. **Inte körda mot Dataverse eller SharePoint**, eftersom utvecklingsmiljön inte finns än. Behörighetsmodellen är inte byggd. | `docs/testplan-behorighet.md`, `tests/AccessTests/` |
+| 1.6 | Beräkningsbiblioteket klart och testat: 82 av 82 tester godkända, varav 70 handräknade fall. Inte inkopplat i Dataverse, det kräver 1.1 och utvecklingsmiljön. Helgdagslistan och sex antaganden väntar på A&P:s bekräftelse. | `docs/datumberakning.md`, `services/calculation/`, `testdata/datum/` |
 
 Beslut A&P 2026-12-13: krav 3 i ADR-002 är omskrivet (ett nekat avtal får inte lämna ut något utöver att id:t finns), och testkontona får undantas från tvåstegsinloggning i utvecklingsmiljön. Se testplanen.
 

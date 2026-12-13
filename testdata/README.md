@@ -79,3 +79,12 @@ Varje värde har `kallutdrag`, `fil` och `sidor`. Källutdraget är dokumentets 
 - **Namnkontrollen är inte fullständig.** Bolagsnamnen är valda för att vara uppenbart påhittade, men de är inte kontrollerade mot något bolagsregister.
 - **Avtalen är korta och välskrivna.** Riktiga avtal är längre, har tabeller, handskrift och stämplar. Före Grind 1 behöver extraktionen också prövas på riktiga avtal i A&P:s egen miljö, utanför repot.
 - **K21-klausulerna är påhittade formuleringar.** De återger inte någon verklig standardtext och säger inget om hur indexet faktiskt beräknas.
+
+## Datumfall (`datum/`)
+
+Handräknade fall för datumberäkningen i arbetspaket 1.6. Syntetiska: inga datum kommer från riktiga avtal.
+
+- `datumfall.json` – 70 fall. Varje fall har indata (`in`), förväntat resultat (`ut`) och uträkningen i ord (`hur`).
+- `helgdagar.json` – helgdagar 2024–2028, skrivna för hand.
+
+Förväntade värden får inte tas fram med beräkningsbiblioteket. Ändras ett fall ska uträkningen i `hur` göras om, och `python3 tools/verify_date_cases.py` köras. Se `docs/datumberakning.md`.
