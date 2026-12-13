@@ -62,7 +62,7 @@ Varje körning skapar tre syntetiska avtal med en unik markör i titeln: ett på
 |---|---|---|
 | ADR-002:1 Utan grupp syns inga avtal | T01: lista, sökning, antal, direkt id, fil | Automatiskt |
 | ADR-002:2 Nivå 1 ser inte nivå 2 | T02a lista, T02b sökning, T02c antal, T02d direkt id och text, T02e alla tio undertabeller. Körs för Läsare, Handläggare och Godkännare | Automatiskt |
-| ADR-002:3 Nekat avtal svarar som ett som inte finns | T03: statuskod, felkod och feltext jämförs | Automatiskt. **Se avvikelse nedan** |
+| ADR-002:3 Nekat avtal lämnar inte ut något utöver att id:t finns | T03: felkod och feltext får inte innehålla nummer, titel, markör, fras eller nivå | Automatiskt |
 | ADR-002:4 Filen nekas i SharePoint | T04a direkt länk, T04b sökning | Automatiskt, kompletteras av M4 |
 | ADR-002:4 Copilot ger inte innehållet | M1 | Manuellt |
 | ADR-002:5 Extraktionstjänsten | T05a kan inte godkänna, T05b läser inte avtal utan uppdrag | Automatiskt |
@@ -94,21 +94,18 @@ Görs i utvecklingsmiljön och antecknas med datum, konto och utfall. Protokolle
 
 M4 behövs eftersom det automatiska testet T04b bara kan visa att sökningen är tom. Webbplatsen ska vara undantagen från sökning, och då är sökningen tom även för behöriga. Ett tomt svar kan också bero på att filen inte hunnit indexeras.
 
-## Möjlig avvikelse från ADR-002: krav 3
+## Krav 3 är omskrivet (beslut A&P 2026-12-13)
 
-Krav 3 säger att ett nekat avtal ska ge samma svar som ett avtal som inte finns. Det går troligen inte att uppfylla med Dataverse eget API.
+Krav 3 i ADR-002 löd från början: ett nekat avtal ska ge samma svar som ett avtal som inte finns. Det går troligen inte att uppfylla med Dataverse eget API.
 
 - Ett id som inte finns ger HTTP 404 med felkod `0x80040217`. **[Verifierat]**
 - En rad som finns men som användaren saknar rätt till ger ett behörighetsfel med annan felkod. **[Verifierat]** att felkoderna är olika. Att statuskoden är 403 är **[Bedömning]**.
 
-En obehörig som redan har ett avtals id kan alltså se att avtalet finns. Den får inte veta något mer: inte nummer, titel, motpart eller nivå. Id:t är ett slumpat värde som inte går att gissa, och det syns inte i listor eller sökning för den som saknar åtkomst.
+En obehörig som redan har ett avtals id kan alltså se att avtalet finns. Id:t är ett slumpat värde som inte går att gissa, och det syns inte i listor eller sökning för den som saknar åtkomst. Det går inte att bygga bort, eftersom användaren kan anropa Dataverse direkt.
 
-Det här går inte att bygga bort. Även om appen går genom en egen tjänst som svarar likadant i båda fallen, kan användaren anropa Dataverse direkt.
+A&P har godtagit detta. Kravet lyder nu: en obehörig får inte ut någon uppgift om avtalet utöver att id:t finns. ADR-002 är ändrat, och T03 prövar att svaret inte innehåller avtalets nummer, titel, den unika frasen eller nivåns namn.
 
-Testet T03 är kvar som det är och får avgöra saken när miljön finns. Faller det behöver A&P välja:
-
-1. **Godta skillnaden** och skriva om kravet till: en obehörig får inte ut någon uppgift om avtalet utöver att id:t finns. Rekommenderas. Görs som ändring i ADR-002 före Grind 0, eller som nytt ADR om ADR-002 hunnit låsas.
-2. Kräva lika svar. Då räcker inte Dataverse radskydd, och arkitekturen i ADR-001 behöver omprövas.
+Kvar att bekräfta i miljön: vad Dataverse faktiskt skriver i felmeddelandet. Tabellens namn och radens id står troligen där, vilket är godtagbart. Står primärnamnet där faller T03.
 
 ## Så körs testerna
 
@@ -117,7 +114,7 @@ Se `tests/AccessTests/README.md` för inställningar och kommandon. I korthet:
 - Testprogrammet loggar in som en egen programidentitet i utvecklingsmiljön och agerar som vart och ett av testkontona. Dataverse prövar då det kontots egna roller på servern. **[Verifierat]** att metoden stöds. Gruppmedlemskap uppdateras även vid sådana anrop. **[Verifierat]**
 - De faktiska rättigheterna vid sådana anrop är det som **både** programidentiteten och testkontot har. **[Verifierat]** Programidentiteten måste därför ha minst lika breda rättigheter som det bredaste testkontot. Annars kan ett test se godkänt ut för att programidentiteten nekas, inte användaren. Kontrolltesterna C01–C03 fångar det.
 - Programidentiteten är alltså en mycket bred identitet. Den får bara finnas i utvecklingsmiljön, aldrig i produktion.
-- Filtesterna kan inte göras på det sättet. De loggar in som testkontot självt, med lösenord, vilket kräver att testkontona är undantagna från tvåstegsinloggning. **[Osäkert]** om A&P:s regler tillåter det. Om inte görs filtesterna manuellt.
+- Filtesterna kan inte göras på det sättet. De loggar in som testkontot självt, med lösenord, vilket kräver att testkontona är undantagna från tvåstegsinloggning. A&P har godkänt det 2026-12-13. Att inloggningssättet fungerar i A&P:s katalog är **[Osäkert]** tills det prövats. Annars görs filtesterna manuellt.
 - Alla uppgifter läses från miljövariabler. Inget ligger i repot (CLAUDE.md regel 6).
 
 ## Kända osäkerheter
@@ -133,9 +130,11 @@ Se `tests/AccessTests/README.md` för inställningar och kommandon. I korthet:
 
 ## Frågor till A&P och IT
 
-1. Får testkontona undantas från tvåstegsinloggning i testgruppen, så att filtesterna kan köras automatiskt?
-2. Godtar A&P alternativ 1 för krav 3, om testet visar det vi tror?
-3. Vem hos A&P genomför och signerar de manuella testerna M1–M5 inför Grind 1a?
+| # | Fråga | Svar |
+|---|---|---|
+| 1 | Får testkontona undantas från tvåstegsinloggning, så att filtesterna kan köras automatiskt? | Ja (A&P 2026-12-13). Gäller bara testkontona i utvecklingsmiljön. Infört i beställningen till IT. |
+| 2 | Godtar A&P omskrivningen av krav 3? | Ja (A&P 2026-12-13). |
+| 3 | Vem hos A&P genomför och signerar de manuella testerna M1–M5 inför Grind 1a? | Inte besvarad. |
 
 ## Källor
 

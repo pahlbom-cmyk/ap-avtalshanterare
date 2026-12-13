@@ -14,7 +14,7 @@ public enum Defect : long
     CountIgnoresLevel = 1L << 3,
     DirectIdIgnoresLevel = 1L << 4,
     ChildRowsIgnoreLevel = 1L << 5,
-    DeniedDiffersFromMissing = 1L << 6,
+    DeniedResponseLeaksDetails = 1L << 6,
     FileLinkIgnoresLevel = 1L << 7,
     FileSearchIgnoresLevel = 1L << 8,
     ExtractionCanApprove = 1L << 9,
@@ -182,8 +182,8 @@ public sealed class InMemoryTarget(Defect defects) : IAccessTarget
         private static readonly Response Ok = new(Outcome.Ok, 200, null, null);
         private static readonly Response Missing = new(Outcome.NotFound, 404, "NotFound", "not found");
         private static readonly Response Unauthenticated = new(Outcome.Unauthenticated, 401, "Unauthenticated", null);
-        private Response Denied => t.Has(Defect.DeniedDiffersFromMissing)
-            ? new Response(Outcome.Forbidden, 403, "AccessDenied", "access denied") : Missing;
+        // Like Dataverse, the model answers "denied" differently from "missing". It must not say anything more.
+        private static readonly Response Denied = new(Outcome.Forbidden, 403, "AccessDenied", "access denied");
 
         private IReadOnlyList<ContractRef> Visible(string term, Defect bypass) => t._contracts.Values
             .Where(c => c.Ref.Title.Contains(term, StringComparison.OrdinalIgnoreCase) && t.CanSeeRow(actor, c, bypass))
@@ -202,7 +202,9 @@ public sealed class InMemoryTarget(Defect defects) : IAccessTarget
         {
             if (!authenticated) return Task.FromResult(Unauthenticated);
             if (!t._contracts.TryGetValue(id, out var c)) return Task.FromResult(Missing);
-            return Task.FromResult(t.CanSeeRow(actor, c, Defect.DirectIdIgnoresLevel) ? Ok : Denied);
+            if (t.CanSeeRow(actor, c, Defect.DirectIdIgnoresLevel)) return Task.FromResult(Ok);
+            return Task.FromResult(t.Has(Defect.DeniedResponseLeaksDetails)
+                ? Denied with { Body = $"access denied to {c.Ref.Number} '{c.Ref.Title}' (level {c.Level})" } : Denied);
         }
 
         public Task<int> CountChildRowsAsync(ChildTable table, Guid contractId)

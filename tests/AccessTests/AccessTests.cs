@@ -111,18 +111,22 @@ public sealed class AccessTests(TestEnvironment env)
             Assert.True(await T.As(actor).CountChildRowsAsync(table, S.Restricted.Id) == 0, $"Underposter läcker i {table}.");
     }
 
-    // ----- ADR-002:3 -----
+    // ----- ADR-002:3 (as reworded 2026-12-13) -----
 
     [Theory, Trait("Krav", "ADR-002:3")]
     [InlineData(Actor.NoGroup)]
     [InlineData(Actor.Reader1)]
-    public async Task T03_Denied_contract_answers_exactly_like_a_missing_contract(Actor actor)
+    public async Task T03_Denied_contract_reveals_nothing_beyond_that_the_id_exists(Actor actor)
     {
         var denied = await T.As(actor).GetContractAsync(S.Restricted.Id);
-        var missing = await T.As(actor).GetContractAsync(Guid.NewGuid());
         Assert.False(denied.IsOk);
-        Assert.Equal((missing.Outcome, missing.Status, missing.ErrorCode, missing.Body),
-                     (denied.Outcome, denied.Status, denied.ErrorCode, denied.Body));
+        var visible = $"{denied.ErrorCode} {denied.Body}";
+        Assert.DoesNotContain(S.RestrictedSecretPhrase, visible);
+        Assert.DoesNotContain(S.Restricted.Title, visible);
+        Assert.DoesNotContain(S.Marker, visible);
+        if (S.Restricted.Number.Length > 0) Assert.DoesNotContain(S.Restricted.Number, visible);
+        foreach (var word in new[] { "Begränsad", "Begransad", "Restricted" })
+            Assert.DoesNotContain(word, visible, StringComparison.OrdinalIgnoreCase);
     }
 
     // ----- ADR-002:4 (the Copilot part is manual, see the test plan) -----

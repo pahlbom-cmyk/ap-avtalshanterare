@@ -69,6 +69,8 @@ Kontona behöver:
 
 Inloggning för testkontona lämnas till leverantören på ett säkert sätt, inte i e-post och inte i något dokument i repot.
 
+**Tillägg 2026-12-13: undantag från flerfaktorsautentisering.** De sju testkontona behöver vara undantagna från flerfaktorsautentisering, så att de automatiska filtesterna kan logga in med lösenord (`docs/testplan-behorighet.md`). A&P har godkänt det. Undantaget gäller bara testkontona, inte byggarkontot och inga vanliga konton. Testkontona ska i gengäld ha långa slumpade lösenord, inte ha någon licens eller åtkomst utöver det som står ovan, och stängas av när testerna inte körs. [Kontrollera] att A&P:s regler för villkorsstyrd åtkomst tillåter inloggning med lösenord för dessa konton.
+
 ### 4. Två tjänstekonton
 
 | Konto | Syfte |

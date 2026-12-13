@@ -151,7 +151,7 @@ Testerna skrivs först och ska fallera innan modellen är på plats (CLAUDE.md r
 
 1. Användare utan grupp ser inga avtal, varken i listor, sökning eller via direkt id.
 2. Användare i nivå 1 ser inte avtal på nivå 2: inte i listor, inte i sökning, inte som antal, inte via direkt id, och inte via underposter.
-3. Direkt åtkomst via id till ett nekat avtal ger samma svar som för ett avtal som inte finns.
+3. Direkt åtkomst via id till ett nekat avtal lämnar inte ut någon uppgift om avtalet utöver att id:t finns: inte nummer, titel, motpart eller nivå. (Omskrivet 2026-12-13 efter beslut av A&P. Ursprunglig lydelse: samma svar som för ett avtal som inte finns. Dataverse eget API svarar med olika felkoder i de två fallen, se `docs/testplan-behorighet.md`.)
 4. Samma användare nekas filen i SharePoint via direkt länk och via SharePoint-sökning, och får inte fram avtalets innehåll via Microsoft 365 Copilot.
 5. Extraktionstjänsten kan inte sätta status godkänd och inte läsa avtal den inte fått i uppdrag.
 6. Flödeskontot kan inte läsa avtalstext.
