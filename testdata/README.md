@@ -84,7 +84,7 @@ Varje värde har `kallutdrag`, `fil` och `sidor`. Källutdraget är dokumentets 
 
 Handräknade fall för datumberäkningen i arbetspaket 1.6. Syntetiska: inga datum kommer från riktiga avtal.
 
-- `datumfall.json` – 70 fall. Varje fall har indata (`in`), förväntat resultat (`ut`) och uträkningen i ord (`hur`).
+- `datumfall.json` – 79 fall. Varje fall har indata (`in`), förväntat resultat (`ut`) och uträkningen i ord (`hur`).
 - `helgdagar.json` – helgdagar 2024–2028, skrivna för hand.
 
 Förväntade värden får inte tas fram med beräkningsbiblioteket. Ändras ett fall ska uträkningen i `hur` göras om, och `python3 tools/verify_date_cases.py` köras. Se `docs/datumberakning.md`.

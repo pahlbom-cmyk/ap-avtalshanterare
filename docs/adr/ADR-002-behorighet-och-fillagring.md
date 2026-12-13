@@ -184,6 +184,43 @@ Testerna skrivs först och ska fallera innan modellen är på plats (CLAUDE.md r
 
 Frågorna 4, 5 och 6 är inte besvarade.
 
+## Nytt besked från A&P 2026-12-13: alla får se alla avtal
+
+A&P har meddelat:
+
+- Inga avtal som är konfidentiella eller hemliga för någon del av kontorets anställda kommer att hanteras i avtalshanteraren.
+- Alla som har tillgång till A&P:s Microsoft 365-miljö får se alla avtal.
+- Avtalen är i normalfallet offentlig handling hos motparten och går ofta att få ut via myndighetens diarium eller upphandlingstjänster, med samma maskning av personuppgifter som A&P gör.
+
+Det ersätter svar 1 ovan. Nivå 2 Begränsad behövs inte.
+
+**Förslag till ändring av detta ADR. Inte infört: väntar på A&P:s bekräftelse, eftersom det tar bort skydd som tidigare krävts.**
+
+| Del | Förslag |
+|---|---|
+| Känslighetsnivåer | En nivå, Normal. Nivå 2 skapas inte: ingen grupp, inget team, inget bibliotek. Fältet Känslighetsnivå ligger kvar i datamodellen med ett värde, så att nivå 3 (personalavtal, Grind 0b) kan tillkomma utan ombyggnad. |
+| Vem som ser avtal | Gruppen `AP-Avtal-Normal` med alla anställda. Avtal ägs fortsatt av nivåns team. Det kostar lite och gör att ett konto utanför gruppen inte ser något. |
+| Roller | Oförändrat. Alla får läsa, men bara Handläggare får ändra, bara Godkännare får godkänna, bara Avtalsadministratör får administrera. |
+| Kolumnskydd på godkännande, granskningshändelser som inte kan ändras, snäva tjänsteidentiteter | Oförändrat. De skyddar riktighet, inte sekretess (CLAUDE.md regel 3). |
+| SharePoint | Ett bibliotek. Extern delning avstängd. |
+| Nivåbyte (flöde F5) | Utgår. |
+| Nattlig avstämning (flöde F6) | Förenklas till: bibliotekets behörigheter är oförändrade och ingen fil är delad externt. |
+| Begränsad upptäckbarhet och Copilot | Inte längre ett krav. Alla anställda får se avtalen, så det är inget intrång om sökning eller Copilot visar dem. A&P avgör om det är önskvärt. |
+| Påminnelser utan avtalsinnehåll | Utgår. Påminnelser får innehålla avtalets titel och motpart. |
+| Tester i arbetspaket 1.2 | Krav 2, 4 och 7 samt nivådelen av påminnelsetesterna utgår. Kvar: konto utan grupp ser inget, roller, godkännande, tjänsteidentiteter, granskningshändelser, sessioner. |
+
+**Det som inte ändras av beskedet:**
+
+- Personuppgifter finns kvar i avtalen: kontaktpersoner, undertecknare, och CV i anbud tills de maskats. Bedömningen i `docs/dpia-start.md` gäller fortfarande, liksom maskningen av bilagor.
+- "Offentlig hos motparten" gäller inte alla avtalstyper. Leverantörsavtal om programvara, telefoni och liknande är inte offentliga handlingar. A&P har ändå beslutat att alla anställda får se dem.
+- Personalavtal är fortsatt utanför (CLAUDE.md regel 5).
+
+**Frågor till A&P**
+
+1. Bekräftar A&P förslaget ovan?
+2. "Alla som har tillgång till Microsoft 365-miljön": gäller det också gästkonton och externa konton, till exempel underkonsulter som bjudits in till ett Teams-rum? Förslag: nej, bara anställda.
+3. Ska avtalen kunna hittas via Microsoft 365-sökning och Copilot, eller bara via appen?
+
 ## Åtgärder
 
 1. [ ] A&P besvarar frågorna 4–6. (Tolkningen av svar 1 bekräftades 2026-12-12.)

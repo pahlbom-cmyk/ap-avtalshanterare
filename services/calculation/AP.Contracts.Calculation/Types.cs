@@ -51,8 +51,17 @@ namespace AP.Contracts.Calculation
 
     public sealed class ContractPeriod
     {
-        public ContractPeriod(int renewalNumber, DateTime? start, DateTime end, Deadline? noticeDeadline, bool isFinal)
-        { RenewalNumber = renewalNumber; Start = start; End = end; NoticeDeadline = noticeDeadline; IsFinal = isFinal; }
+        public ContractPeriod(int renewalNumber, DateTime? start, DateTime end, Deadline? noticeDeadline, bool isFinal, int unconfirmedRenewals = 0)
+        {
+            RenewalNumber = renewalNumber; Start = start; End = end; NoticeDeadline = noticeDeadline; IsFinal = isFinal;
+            UnconfirmedRenewals = unconfirmedRenewals;
+        }
+        /// <summary>
+        /// Renewals that are only assumed because a notice day has passed, and that nobody has confirmed.
+        /// Above zero means: flag the contract so that the contract administrator confirms or denies the renewal.
+        /// </summary>
+        public int UnconfirmedRenewals { get; }
+        public bool NeedsConfirmation => UnconfirmedRenewals > 0;
         /// <summary>0 is the initial period, 1 the first renewal, and so on.</summary>
         public int RenewalNumber { get; }
         /// <summary>First day of the period. Null for the initial period, whose start is not an input.</summary>

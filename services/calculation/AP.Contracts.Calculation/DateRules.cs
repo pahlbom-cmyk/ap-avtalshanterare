@@ -10,7 +10,7 @@ namespace AP.Contracts.Calculation
     public static class DateRules
     {
         /// <summary>Written to Avtalsdatum.Beräkningsversion. Raise it whenever a rule changes.</summary>
-        public const string Version = "1.0.0";
+        public const string Version = "1.1.0";
 
         // Before 2005 the holidays were different (nationaldagen was not a holiday, annandag pingst was).
         public const int MinYear = 2005;
@@ -94,19 +94,38 @@ namespace AP.Contracts.Calculation
         /// The period that the next decision concerns, seen from <paramref name="asOf"/>: the first period whose notice
         /// watch date has not passed, or the final period if it has not ended. Null when the contract has expired.
         ///
-        /// Assumes that no notice has been given. A missed notice day therefore means that the contract is treated
-        /// as renewed. Whether notice was in fact given is not known to this function.
+        /// Assumes that no notice has been given. A passed notice day therefore means that the contract is treated
+        /// as renewed, but only as an assumption: every renewal beyond <paramref name="confirmedRenewals"/> is counted
+        /// in <see cref="ContractPeriod.UnconfirmedRenewals"/>, so that the caller can ask the contract administrator
+        /// to confirm or deny it (decided by A&amp;P 2026-12-13).
         /// </summary>
-        public static ContractPeriod? NextNoticeOpportunity(RenewalTerms terms, DateTime asOf, SwedishCalendar calendar)
+        /// <param name="confirmedRenewals">Number of renewals that a person has confirmed took place.</param>
+        public static ContractPeriod? NextNoticeOpportunity(RenewalTerms terms, DateTime asOf, SwedishCalendar calendar, int confirmedRenewals = 0)
         {
             if (terms == null) throw new ArgumentNullException(nameof(terms));
             RequireDate(asOf, nameof(asOf));
-            for (var n = 0; ; n++)
+            if (confirmedRenewals < 0 || (terms.MaxRenewals.HasValue && confirmedRenewals > terms.MaxRenewals.Value))
+                throw new CalculationException("InvalidConfirmedRenewals", "Antalet bekräftade förlängningar stämmer inte med avtalets villkor.");
+            for (var n = confirmedRenewals; ; n++)
             {
-                var period = PeriodAt(terms, n, calendar);
-                if (period.IsFinal) return asOf <= period.End ? period : null;
-                if (asOf <= period.NoticeDeadline!.WatchDate) return period;
+                var p = PeriodAt(terms, n, calendar);
+                var result = new ContractPeriod(p.RenewalNumber, p.Start, p.End, p.NoticeDeadline, p.IsFinal, n - confirmedRenewals);
+                if (p.IsFinal) return asOf <= p.End ? result : null;
+                if (asOf <= p.NoticeDeadline!.WatchDate) return result;
             }
+        }
+
+        /// <summary>
+        /// True if <paramref name="date"/> lies from <paramref name="asOf"/> up to and including the day
+        /// <paramref name="horizon"/> later. Used for "all contracts with a decision within 6 or 12 months".
+        /// Dates before <paramref name="asOf"/> are not included.
+        /// </summary>
+        public static bool IsWithinHorizon(DateTime date, DateTime asOf, Period horizon)
+        {
+            RequireDate(date, nameof(date));
+            RequireDate(asOf, nameof(asOf));
+            var last = horizon.Unit == PeriodUnit.Months ? asOf.AddMonths(horizon.Count) : asOf.AddDays(horizon.Count);
+            return date >= asOf && date <= last;
         }
 
         /// <summary>

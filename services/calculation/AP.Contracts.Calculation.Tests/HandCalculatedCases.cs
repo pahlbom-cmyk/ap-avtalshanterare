@@ -81,13 +81,22 @@ public class HandCalculatedCases
                 var max = i.GetProperty("max_forlangningar");
                 var terms = new RenewalTerms(D(i, "forsta_avtalsslut"), i.GetProperty("forlangning_manader").GetInt32(),
                     max.ValueKind == JsonValueKind.Null ? null : max.GetInt32(), P(i));
-                var period = DateRules.NextNoticeOpportunity(terms, D(i, "per_datum"), Calendar);
+                var confirmed = i.TryGetProperty("bekraftade_forlangningar", out var cf) ? cf.GetInt32() : 0;
+                var period = DateRules.NextNoticeOpportunity(terms, D(i, "per_datum"), Calendar, confirmed);
                 if (o.TryGetProperty("lopt_ut", out _)) { Assert.Null(period); break; }
                 Assert.NotNull(period);
                 Assert.Equal(o.GetProperty("forlangning_nr").GetInt32(), period!.RenewalNumber);
                 Assert.Equal(Text(o, "periodslut"), S(period.End));
                 Assert.Equal(o.GetProperty("sista_period").GetBoolean(), period.IsFinal);
                 AssertDeadline(o, period.NoticeDeadline);
+                if (o.TryGetProperty("obekraftade_forlangningar", out var unconfirmed))
+                {
+                    Assert.Equal(unconfirmed.GetInt32(), period.UnconfirmedRenewals);
+                    Assert.Equal(unconfirmed.GetInt32() > 0, period.NeedsConfirmation);
+                }
+                break;
+            case "inom_tidsspann":
+                Assert.Equal(o.GetProperty("inom").GetBoolean(), DateRules.IsWithinHorizon(D(i, "datum"), D(i, "per_datum"), P(i)));
                 break;
             case "paminnelser":
                 Assert.Equal(o.GetProperty("dagar").EnumerateArray().Select(x => x.GetString()),

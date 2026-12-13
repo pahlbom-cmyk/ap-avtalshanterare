@@ -429,7 +429,7 @@ Påminnelser skickas 90, 60 och 30 dagar före den flyttade dagen.
 
 Att klargöra innan koden skrivs:
 
-- **Vilka dagar som är helgdagar.** Förslag: helgdagarna enligt lagen om allmänna helgdagar, samt midsommarafton, julafton och nyårsafton. De tre sista är inte helgdagar enligt lagen men behandlas ofta så. **[Bedömning]** – ska bekräftas av A&P.
+- **Vilka dagar som är helgdagar.** Förslag: helgdagarna enligt lagen om allmänna helgdagar, samt midsommarafton, julafton och nyårsafton. De tre sista är inte helgdagar enligt lagen men behandlas ofta så. **Bekräftat av A&P 2026-12-13.**
 - **Källa för helgdagarna.** De räknas fram i koden, inklusive rörliga helgdagar som beror på påsken. Ingen extern tjänst anropas.
 - **Regel 3–5 kan ge flera lediga dagar i rad.** Koden går bakåt tills den hittar en arbetsdag.
 

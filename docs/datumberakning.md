@@ -1,6 +1,6 @@
 # Datumberäkning (arbetspaket 1.6)
 
-Status: utkast 1, 2026-12-13. Koden är skriven och testad som fristående bibliotek. Den är **inte** inkopplad i Dataverse än, eftersom tabellerna (1.1) och utvecklingsmiljön saknas.
+Status: utkast 2, 2026-12-13. Antagandena är bekräftade av A&P samma dag. Koden är skriven och testad som fristående bibliotek. Den är **inte** inkopplad i Dataverse än, eftersom tabellerna (1.1) och utvecklingsmiljön saknas.
 
 Kod: `services/calculation/AP.Contracts.Calculation/`. Tester: `services/calculation/AP.Contracts.Calculation.Tests/`. Handräknade fall: `testdata/datum/`.
 
@@ -16,6 +16,7 @@ Det räknar fram datum ur godkända värden. Det läser ingenting själv, har in
 | `LatestDayBefore` | Dag då något börjar gälla, aviseringstid | Sista dag att avisera |
 | `RenewalStart`, `RenewalEnd` | Första periodens sista dag, förlängningens längd, förlängningens nummer | Förlängningsperiodens första och sista dag |
 | `NextNoticeOpportunity` | Förlängningsvillkor och ett per-datum | Den period nästa beslut gäller, med sista uppsägningsdag |
+| `IsWithinHorizon` | Datum, per-datum, tidsspann | Om datumet ligger inom tidsspannet, till exempel 6 eller 12 månader framåt |
 | `EarliestDate` | Startdag, väntetid | Första dag då något får göras |
 | `ReminderDays` | Bevakningsdag | Dagar för påminnelse 90, 60 och 30 dagar före |
 | `SwedishCalendar` | Datum | Om dagen är arbetsdag, och närmast föregående arbetsdag |
@@ -40,14 +41,41 @@ Avtalets egen ordalydelse gäller alltid före dessa antaganden. Står det någo
 
 Grundregeln vid tvekan: en frist hamnar hellre för tidigt än för sent, ett tidigast-datum hellre för sent än för tidigt.
 
-**Antaganden som A&P behöver bekräfta. [Bedömning]**
+**Antagandena är bekräftade av A&P 2026-12-13.**
 
-1. **Uppsägningen ska ha kommit fram senast den framräknade dagen.** Biblioteket räknar fram sista dag. Det tar inte hänsyn till postgång eller till när ett meddelande anses ha nått motparten.
-2. **"Tre månader före avtalstidens utgång" räknas från utgången av sista dagen.** Slut 31 dec ger 30 sep. En strängare läsning ger samma dag eller en dag tidigare.
-3. **Dagar räknas som kalenderdagar**, inte arbetsdagar. "30 dagar" före 31 dec ger 1 dec.
-4. **Påminnelsedagar flyttas också till arbetsdag.** Det har A&P inte uttryckligen bestämt.
-5. **Ett tidigast-datum flyttas aldrig**, inte ens från en helgdag.
-6. **En passerad uppsägningsdag betyder att avtalet räknas som förlängt.** Biblioteket vet inte om en uppsägning faktiskt har skickats. Det ska den som anropar hålla reda på.
+| # | Antagande | Svar |
+|---|---|---|
+| 1 | "Tre månader före avtalstidens utgång" räknas från utgången av sista dagen. Slut 31 dec ger 30 sep. | Ja. Men A&P behöver ofta tid före fristen, till exempel för beslut om förnyelse av leverantörsavtal. Se Framförhållning nedan. |
+| 2 | Uppsägningen ska ha kommit fram senast den framräknade dagen. Postgång räknas inte in. | Godtas, förutsatt att framförhållningen är löst. |
+| 3 | Dagar räknas som kalenderdagar. | Ja |
+| 4 | Påminnelsedagar flyttas också bakåt till arbetsdag. | Ja |
+| 5 | Ett tidigast-datum flyttas aldrig. | Ja |
+| 6 | En passerad uppsägningsdag betyder att avtalet räknas som förlängt. | Ja, men det ska flaggas. Se Obekräftad förlängning nedan. |
+
+## Framförhållning (krav från A&P 2026-12-13)
+
+Fristen är sista dagen. Beslutet behöver ofta fattas långt tidigare. Det ska därför gå att ta fram alla avtal som har en förnyelse eller uppsägningsdag inom ett valt tidsspann, till exempel 6 eller 12 månader, både genom sökning och i dashboarden.
+
+Så löses det:
+
+- **Nästa bevakningsdag lagras på varje avtal**, framräknad med `NextNoticeOpportunity`. Den räknas om när ett underlag ändras och när dagen passerats.
+- **Dashboarden och registret filtrerar på den dagen** med valbart tidsspann: 3, 6, 12 eller 24 månader, eller egna datum. Byggs i arbetspaket 1.1 (vy i registret) och 1.8 (dashboard).
+- **`IsWithinHorizon` definierar vad "inom 6 månader" betyder**, så att vyer, dashboard och påminnelser räknar likadant: från och med per-datumet till och med samma dag N månader senare. Passerade dagar räknas inte med.
+
+Påminnelserna 90, 60 och 30 dagar före ligger kvar. De är en sista bevakning, inte planeringsverktyget.
+
+**Öppet:** om vissa avtal behöver en egen tidig påminnelse, till exempel 12 månader före för stora leverantörsavtal. Det går att lägga till som ett fält per avtal eller per kategori. Inte byggt.
+
+## Obekräftad förlängning (krav från A&P 2026-12-13)
+
+När en uppsägningsdag passerat utan att någon uppsägning är registrerad räknar systemet med att avtalet förlängts. Det är ett antagande, och det ska flaggas så att avtalsadministratören kan bekräfta eller dementera det.
+
+- Biblioteket tar emot antalet **bekräftade förlängningar** och lämnar tillbaka antalet **obekräftade**. Är det över noll ska avtalet flaggas.
+- **Bekräftar** administratören räknas förlängningen som bekräftad och flaggan försvinner.
+- **Dementerar** administratören, för att avtalet sagts upp, sätts avtalet till uppsagt med avtalsslut vid periodens slut. Då räknas inga fler förlängningar.
+- Flaggan blir en åtgärd av typen *bekräfta förlängning* till avtalsadministratörerna, och avtalet syns i en egen vy. Se `docs/datamodell.md`.
+
+Datumen räknas fram oavsett om förlängningen är bekräftad. Bevakningen stannar alltså inte i väntan på svar.
 
 ## Månadsskiften
 
@@ -71,7 +99,7 @@ En frist som inte infaller på en arbetsdag flyttas till närmast föregående a
 
 **Helgdagar.** Lagen (1989:253) om allmänna helgdagar: nyårsdagen, trettondedag jul, långfredagen, påskdagen, annandag påsk, första maj, Kristi himmelsfärdsdag, pingstdagen, nationaldagen, midsommardagen, alla helgons dag, juldagen och annandag jul. Påskdagen räknas fram med den gregorianska påskformeln (Meeus, *Astronomical Algorithms*, kap. 8). Ingen extern tjänst används.
 
-**Midsommarafton, julafton och nyårsafton räknas som helgdagar.** Det är förslaget från `docs/systemdesign.md` och **inte bekräftat av A&P**. Det påverkar resultatet. Julafton en tisdag gör måndagen till klämdag, och då kan en frist flyttas från 24 december till 20 december (testfall U07). Inställningen kan slås av med ett argument, och ett test visar skillnaden.
+**Midsommarafton, julafton och nyårsafton räknas som helgdagar.** Bekräftat av A&P 2026-12-13. Det påverkar resultatet. Julafton en tisdag gör måndagen till klämdag, och då kan en frist flyttas från 24 december till 20 december (testfall U07). Inställningen kan slås av med ett argument, och ett test visar skillnaden.
 
 Längsta flytt som kan uppstå är tolv dagar, runt jul och nyår.
 
@@ -83,11 +111,11 @@ Körda 2026-12-13.
 
 | Kontroll | Utfall |
 |---|---|
-| `dotnet test` i `services/calculation` | 82 av 82 godkända |
-| varav handräknade fall ur `testdata/datum/datumfall.json` | 70 |
-| `python3 tools/verify_date_cases.py`, oberoende kontroll | 67 fall kontrollerade, 0 avvikelser. De tre felfallen kontrolleras inte där |
+| `dotnet test` i `services/calculation` | 91 av 91 godkända |
+| varav handräknade fall ur `testdata/datum/datumfall.json` | 79 |
+| `python3 tools/verify_date_cases.py`, oberoende kontroll | 75 fall kontrollerade, 0 avvikelser. De fyra felfallen kontrolleras inte där |
 
-De handräknade fallen fördelar sig så: 24 uppsägning, 1 option, 5 avisering, 10 förlängning och optionsperiod, 12 arbetsdagar, 8 nästa uppsägningstillfälle, 3 påminnelser, 4 tidigast-datum, 3 felfall. Varje fall har en förklaring av uträkningen i fältet `hur`. Gränsfall som finns med: årsskifte åt båda håll, skottdag som frist och som avtalsslut, månader med 28, 29, 30 och 31 dagar, jul och nyår, påsk, Kristi himmelsfärdsdag, nationaldagen på tisdag och på lördag, alla helgons dag, midsommar.
+De handräknade fallen fördelar sig så: 24 uppsägning, 1 option, 5 avisering, 10 förlängning och optionsperiod, 12 arbetsdagar, 10 nästa uppsägningstillfälle (varav 6 med flagga för obekräftad förlängning), 6 tidsspann, 3 påminnelser, 4 tidigast-datum, 4 felfall. Varje fall har en förklaring av uträkningen i fältet `hur`. Gränsfall som finns med: årsskifte åt båda håll, skottdag som frist och som avtalsslut, månader med 28, 29, 30 och 31 dagar, jul och nyår, påsk, Kristi himmelsfärdsdag, nationaldagen på tisdag och på lördag, alla helgons dag, midsommar.
 
 Utöver fallen finns egenskapstester som går igenom varje möjligt avtalsslut under 20 år: bevakningsdagen är alltid en arbetsdag, aldrig senare än avtalets dag, och uppsägningstiden får alltid plats.
 
@@ -97,7 +125,7 @@ De förväntade värdena kommer inte från biblioteket. Veckodagar och påskdaga
 
 ## Kvar att göra
 
-1. A&P bekräftar helgdagslistan och antagandena 1–6 ovan.
+1. Fältet för bekräftade förlängningar, åtgärden *bekräfta förlängning* och vyerna med valbart tidsspann. Kräver 1.1 och 1.8.
 2. Serverregeln i Dataverse som anropar biblioteket och skriver Avtalsdatum. Kräver 1.1 och utvecklingsmiljön.
 3. Kontrollera gränser för serverregler: körtid och hur biblioteket paketeras. **[Osäkert]**
 4. Fler villkorstyper när riktiga avtal visar vad som behövs, till exempel uppsägning till ett månadsskifte, eller uppsägningstid som räknas från att uppsägningen tagits emot.

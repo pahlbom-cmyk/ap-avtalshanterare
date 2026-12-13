@@ -492,6 +492,25 @@ Det besvarar öppen fråga 13 för leverantörsavtal. Avtalsvärde och budget f�
 
 **Leverantörsavtal** (programvara, telefoni, kopiatorer med mera) ingår redan som egen kategori. Modellen har stöd för bindningstid, automatisk förlängning, uppsägningstid i dagar eller månader, och pris per månad, kvartal, år eller enhet. Fyra syntetiska leverantörsavtal finns i testdatan (AP-TEST-011 till 014). Det som saknas i modellen är antal licenser eller abonnemang per avtal, se öppen fråga 13.
 
+## Tillägg 2026-12-13: framförhållning och obekräftad förlängning
+
+Beslutat av A&P 2026-12-13. Förs in i tabellerna ovan när arbetspaket 1.1 byggs. Bakgrund och beräkning finns i `docs/datumberakning.md`.
+
+**Avtal, nya fält**
+
+| Fält | Typ | Kommentar |
+|---|---|---|
+| Nästa bevakningsdag | Datum | Sista dag att säga upp eller påkalla option, flyttad till arbetsdag. Sätts av systemet. Vyer och dashboard filtrerar på fältet med valbart tidsspann (3, 6, 12, 24 månader). |
+| Nästa periodslut | Datum | Sätts av systemet |
+| Bekräftade förlängningar | Heltal | Ökas när avtalsadministratören bekräftar en förlängning |
+| Förlängning obekräftad | Ja/nej | Sätts av systemet när en uppsägningsdag passerat utan registrerad uppsägning |
+
+Fälten är härledda ur godkända rader i Avtalsdatum och Villkor. De ligger på Avtal för att listor och sökning ska kunna filtrera och sortera på dem. Det är ett avsteg från regeln att datum bara ligger i undertabellerna, och det förutsätter att serverregeln räknar om fälten varje gång underlaget ändras.
+
+**Åtgärd, ny typ:** *bekräfta förlängning*. Skapas när en uppsägningsdag passerat. Ansvarig är avtalsadministratörerna. Avslutas med *bekräftad* eller *dementerad, avtalet är uppsagt*. Vid dementi sätts avtalets livscykelstatus till uppsagt.
+
+**Ny vy:** avtal med obekräftad förlängning.
+
 ## Att ompröva när systemet växer
 
 - **Avrop under ramavtal** ligger utanför systemet enligt A&P:s beslut. Om det ändras krävs en koppling mellan avtal.

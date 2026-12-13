@@ -88,8 +88,11 @@ def compute(case):
             return {"datum": iso(D("fran") + span(i))}
         r = D("fran") + span(i)
         return {"datum": iso(r + DAY if r.day < D("fran").day else r)}
+    if t == "inom_tidsspann":
+        return {"inom": D("per_datum") <= D("datum") <= D("per_datum") + span(i)}
     if t == "nasta_uppsagningstillfalle":
-        first, as_of, n = D("forsta_avtalsslut"), D("per_datum"), 0
+        confirmed = i.get("bekraftade_forlangningar", 0)
+        first, as_of, n = D("forsta_avtalsslut"), D("per_datum"), confirmed
         while True:
             end = first if n == 0 else renewal(first, i["forlangning_manader"], n)[1]
             if i["max_forlangningar"] is not None and n == i["max_forlangningar"]:
@@ -99,8 +102,11 @@ def compute(case):
                         "enligt_avtal": None, "bevakningsdag": None}
             c, w = latest(end + DAY, i)
             if as_of <= w:
-                return {"forlangning_nr": n, "periodslut": iso(end), "sista_period": False,
-                        "enligt_avtal": iso(c), "bevakningsdag": iso(w)}
+                r = {"forlangning_nr": n, "periodslut": iso(end), "sista_period": False,
+                     "enligt_avtal": iso(c), "bevakningsdag": iso(w)}
+                if "obekraftade_forlangningar" in case["ut"]:
+                    r["obekraftade_forlangningar"] = n - confirmed
+                return r
             n += 1
     raise ValueError(t)
 

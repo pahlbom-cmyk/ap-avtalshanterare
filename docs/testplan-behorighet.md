@@ -6,6 +6,8 @@ Bygger på: CLAUDE.md regel 2 och 3, `docs/adr/ADR-002-behorighet-och-fillagring
 
 Markeringarna **[Verifierat]**, **[Bedömning]** och **[Osäkert]** används som i ADR-001.
 
+> **Nytt besked 2026-12-13:** A&P har meddelat att alla anställda får se alla avtal. Om förslaget i ADR-002 (avsnittet Nytt besked) bekräftas utgår T02, T04, T07, nivådelen av T12 samt M1, M3 och M4, och simulatorn och testerna skrivs om för en nivå. Planen nedan beskriver läget före det beskedet.
+
 ## Syfte
 
 Visa att en obehörig användare nekas på serversidan, på varje väg in till ett avtal: lista, sökning, antal, direkt id, underposter, fil, påminnelse och tjänstekonto. Testerna ska finnas och fallera innan behörighetsmodellen byggs, och sedan köras vid varje ändring av roller, tabeller eller flöden.
