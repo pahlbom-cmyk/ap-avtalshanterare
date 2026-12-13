@@ -55,6 +55,14 @@ Mål: ett gemensamt, behörighetsstyrt avtalsregister med AI-inläsning som krä
 | 1.8 | Dashboard | Åtgärder inom 30/60/90 dagar, kommande avtalsslut, öppna och avslutade åtgärder med ansvarig. |
 | 1.9 | Auditlogg | Alla läsningar av känsliga avtal och alla godkännanden loggas. |
 
+**Status Etapp 1 (2026-12-13)**
+
+| # | Status | Dokument |
+|---|---|---|
+| 1.2 | Påbörjad. Testplan och 55 automatiska tester skrivna. Testerna fallerar som avsett utan miljö och mot en oskyddad simulator. **Inte körda mot Dataverse eller SharePoint**, eftersom utvecklingsmiljön inte finns än. Behörighetsmodellen är inte byggd. | `docs/testplan-behorighet.md`, `tests/AccessTests/` |
+
+Avvikelse att ta ställning till: krav 3 i ADR-002 (nekat avtal ska svara som ett som inte finns) går troligen inte att uppfylla med Dataverse eget API. Se testplanen.
+
 **Grind 1 är delad (beslut A&P 2026-12-13).**
 
 - **Grind 1a – drift utan AI-inläsning.** Arbetspaket 1.1, 1.2, 1.4 (manuellt registrerade värden), 1.5, 1.6, 1.7, 1.8 och 1.9 uppfyller sina acceptanskriterier. Behörighetstest godkänt av A&P:s IT/säkerhet. Driftdokumentation klar. Därefter kan systemet tas i drift med manuell registrering.
