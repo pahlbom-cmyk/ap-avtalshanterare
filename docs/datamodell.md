@@ -468,6 +468,7 @@ A&P laddar upp anbudet med bilagor, så att det går att verifiera hur en roll u
 - Extraktionen får läsa bilagor som är markerade som maskade. Det är inte förbjudet att hämta uppgifter ur dem, till exempel hur en roll uppfylls.
 - Extraktionen läser inte ett dokument som innehåller bilagor men saknar markeringen. Det ger i stället en åtgärd till den som laddade upp. **[Bedömning]** – föreslås som skydd mot att omaskade CV läses av misstag. Kräver ett fält som anger om dokumentet har bilagor med personuppgifter.
 - Maskningen av personnamn som `[namn]` i källutdrag finns kvar som extra skydd.
+- **Föreslaget tillägg 2026-12-27, väntar på A&P:s bekräftelse:** Dokument får textfältet *Hänvisning till original*, med ett neutralt nummer som pekar ut det omaskade originalet på A&P:s lokala server. Inga personnamn och ingen sökväg i fältet. Se ADR-001, Dataplacering och maskning.
 - Alla medarbetare har redan tillgång till anbuden. Ramavtal med maskade CV-bilagor kan därför ligga på nivå Normal.
 
 **Leverantörsavtal: antal och kostnader (A&P 2026-12-13).** Pris kompletteras så här:

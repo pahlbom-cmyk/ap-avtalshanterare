@@ -218,9 +218,22 @@ Anställda utan appen kan fortfarande läsa avtalsfilerna i SharePoint, om A&P v
 A&P godtar EU, och även USA om personuppgifter maskas och ersätts med en hänvisning tillbaka till A&P:s egen miljö. Kravet tolkas så här och ska bekräftas av A&P:
 
 - Avtalsfilerna med personuppgifter ligger i A&P:s Microsoft 365. Registret i Dataverse ligger inom EU och hänvisar till filen, inte till personen.
+- Omaskade original kan ligga på A&P:s lokala server, se tabellen nedan.
 - Text som skickas till en tjänst utanför EU ska vara maskad *innan* den skickas. Dagens design maskerar namn i källutdrag efter att modellen har läst texten (`docs/systemdesign.md`). Det räcker inte för en modell i USA.
 - Textuttaget läser filen omaskad och måste därför ske inom EU.
 - Automatisk maskning missar ibland namn. Den minskar risken men är ingen garanti. **[Bedömning]**
+
+**Förslag till uppdelning mellan SharePoint och lokal server.** A&P har angett att båda är möjliga. Uppdelningen nedan är vårt förslag och ska bekräftas.
+
+| Innehåll | Plats | Skäl |
+|---|---|---|
+| Avtal, tillägg och anbud med maskade bilagor | SharePoint | Oförändrat enligt ADR-002. Behörighet, länkar från appen och Copilot-stödd registrering förutsätter det. |
+| Omaskade original, till exempel anbud med omaskade CV | Lokal server | Finns redan utanför systemet enligt `docs/dpia-start.md`. Copilot och AI-inläsningen når dem inte, så länge de inte kopieras till eller indexeras i Microsoft 365. |
+| Nyckel som visar vem en maskad uppgift gäller, om en sådan behövs | Lokal server | Hålls skild från den maskade texten. Nyckeln är en personuppgift och ska ha snäv åtkomst och beslutad lagringstid. |
+
+I Etapp 1 lagrar registret bara en neutral hänvisning till originalet, till exempel ett diarienummer eller anbudsnummer. Hänvisningen får inte innehålla personnamn, inte heller i en sökväg. Användaren öppnar originalet på servern med sin vanliga behörighet där.
+
+Systemet kopplas alltså inte till den lokala servern. En sådan koppling skulle kräva en gateway i A&P:s nät, premiumlicenser och ännu en åtkomstväg att säkra och testa. Den bör bara byggas om hänvisningen visar sig vara otillräcklig. **[Bedömning]** Behörighet, säkerhetskopiering och gallring på servern ligger utanför systemet och ansvaras av A&P:s IT.
 
 **Rekommendation:** håll all bearbetning inom EU även i fortsättningen. Då behövs ingen maskning före modellanropet, och risken med felaktig maskning försvinner. USA är en reserv om den modell som behövs inte finns inom EU. Copilot läser hela filen omaskad, så flex routing bör vara avstängd innan Copilot används på riktiga avtal. **[Bedömning]** Dataskyddsombudet bör pröva en eventuell överföring till USA innan den används.
 
@@ -278,7 +291,7 @@ Antagande 3 (delvis, 2026-12-13): cirka 100–150 avtal med två till nio års l
 
 | # | Svar | Konsekvens |
 |---|---|---|
-| 2 | EU godtas. USA godtas om avtalshanteraren maskar personuppgifter och hänvisar tillbaka till A&P:s egen server. | Advanced Data Residency behövs inte. Miljön skapas i makroregionen EU/EFTA. Se [Dataplacering och maskning](#dataplacering-och-maskning). Om "vår server" avser Microsoft 365 (SharePoint) eller en lokal server ska bekräftas. En lokal server kräver en annan fillagring än ADR-002. |
+| 2 | EU godtas. USA godtas om avtalshanteraren maskar personuppgifter och hänvisar tillbaka till A&P:s egen server. | Advanced Data Residency behövs inte. Miljön skapas i makroregionen EU/EFTA. Se [Dataplacering och maskning](#dataplacering-och-maskning). Både Microsoft 365 (SharePoint) och en lokal server är möjliga, för olika tillämpningar (preciserat 2026-12-27). Förslag till uppdelning står i samma avsnitt. |
 | 4 | Ett tiotal användare till att börja med. | Dimensionering för cirka tio appanvändare. Alla anställda får fortfarande se avtalen, men behöver inte appen från start. Hur många som ska kunna godkänna är inte besvarat. |
 | 5 | Motfråga: vilka licenser avses, och vad påverkar de? | Förklarat under [Licenser](#licenser-som-påverkar-beslutet). A&P:s IT lämnar uppgifterna. |
 | 9 | IT. | IT godkänner behörighetsmodellen och tar emot säkerhetsgranskningen. IT-ansvarig är också avtalsadministratör (ADR-002) och granskar då delvis sin egen roll. Förslag: ytterligare en person, till exempel VD, godkänner tillsammans med IT. |
@@ -295,7 +308,7 @@ Före godkännande vid Grind 0:
 1. [ ] A&P:s IT lämnar uppgift om befintliga licenser (antagande 5).
 2. [ ] Räkna på licenskostnaden för ett tiotal användare med aktuella priser.
 3. [ ] Skicka frågorna i `docs/utredning-avtalstjanster.md` till två eller tre leverantörer och jämför svaren.
-4. [ ] A&P bekräftar vad "vår server" avser, och tolkningen av maskningskravet.
+4. [ ] A&P bekräftar uppdelningen mellan SharePoint och lokal server, och tolkningen av maskningskravet.
 
 Före ADR-003:
 

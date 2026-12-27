@@ -25,7 +25,7 @@ Status: utkast 1. Ägare: projektägare på A&P (namnges). Beslut loggas i `docs
 
 | # | Status | Dokument |
 |---|---|---|
-| 0.1 | Utkast reviderat 2026-12-27, väntar på A&P:s godkännande. Beslutet är delat: plattform och start utan AI-inläsning nu, inläsningsväg i ADR-003. A&P:s svar 2026-12-27 är införda. Kvar: licensuppgifter från IT, svar från leverantörer av färdiga tjänster (`docs/utredning-avtalstjanster.md`) och vad "vår server" avser. | `docs/adr/ADR-001-plattform.md` |
+| 0.1 | Utkast reviderat 2026-12-27, väntar på A&P:s godkännande. Beslutet är delat: plattform och start utan AI-inläsning nu, inläsningsväg i ADR-003. A&P:s svar 2026-12-27 är införda. Kvar: licensuppgifter från IT, svar från leverantörer av färdiga tjänster (`docs/utredning-avtalstjanster.md`) och bekräftelse av uppdelningen mellan SharePoint och lokal server. | `docs/adr/ADR-001-plattform.md` |
 | 0.2 | Utkast klart 2026-12-12, väntar på A&P:s godkännande. Föreslår två preciseringar av ADR-001: beräkningskoden körs i Dataverse, och all körbar kod skrivs i C#. 8 öppna frågor. | `docs/systemdesign.md` |
 | 0.3 | Utkast klart, 13 öppna frågor till A&P | `docs/datamodell.md` |
 | 0.4 | Utkast klart, 7 frågor till A&P. Hotbilden är en risklista, inte en fullständig hotmodell. | `docs/adr/ADR-002-behorighet-och-fillagring.md` |
