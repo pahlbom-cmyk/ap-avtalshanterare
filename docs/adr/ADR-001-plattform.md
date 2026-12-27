@@ -1,12 +1,12 @@
 # ADR-001: Plattform för A&P:s avtalshanterare
 
 **Status:** Föreslagen (väntar på A&P:s godkännande vid Grind 0)
-**Datum:** 2026-12-11
+**Datum:** 2026-12-11, reviderad 2026-12-27 (se [Ändringar i revisionen](#ändringar-i-revisionen-2026-12-27))
 **Beslutsfattare:** Projektägare A&P, IT-/säkerhetsansvarig A&P, dataskyddsombud (för avsnitten om dataplacering)
 
 ## Så läser du säkerhetsmarkeringarna
 
-- **[Verifierat]** – kontrollerat mot Microsofts dokumentation 2026-12-11. Källa anges i avsnittet Källor.
+- **[Verifierat]** – kontrollerat mot Microsofts dokumentation 2026-12-11, eller vid revisionen i december 2026. Källa anges i avsnittet Källor.
 - **[Bedömning]** – arkitektens slutsats utifrån verifierade fakta. Kan omprövas.
 - **[Osäkert]** – inte verifierat. Får inte ligga till grund för beslut förrän det är kontrollerat.
 
@@ -18,54 +18,66 @@ A&P vill ha en avtalshanterare i Microsoft 365 som samlar avtal, läser in dem m
 
 Krav som styr plattformsvalet:
 
-1. **Hög behörighet.** Känsliga avtal får bara nås av behöriga. Kontrollen ska ligga på serversidan. Personalavtal ska kunna tillkomma senare med ännu snävare åtkomst (Grind 0b i etappplanen).
+1. **Hög behörighet.** Bara behöriga får läsa, ändra och godkänna. Kontrollen ska ligga på serversidan. A&P meddelade 2026-12-13 att alla anställda får se alla avtal (ADR-002). Kravet handlar därför i Etapp 1–3 mest om vem som får ändra och godkänna, och om att konton utanför A&P inte ser något. Personalavtal ska kunna tillkomma senare med ännu snävare åtkomst (Grind 0b i etappplanen).
 2. **Människa i loopen.** AI-extraherade värden är förslag tills en behörig användare godkänt dem.
 3. **Testbar beräkningslogik.** Datum- och indexberäkningar ska ha tester med handräknade fall (CLAUDE.md regel 4).
 4. **PDF och Word.** Avtal finns i båda formaten, sannolikt även som skannade PDF:er.
 5. **Lite administration.** A&P ska kunna förvalta lösningen utan egen utvecklingsavdelning. **[Bedömning]** – A&P:s förvaltningsförmåga är inte bekräftad, se Antaganden.
 6. **Dataplacering.** Avtalsdata ska ligga inom EU, helst Sverige. **[Osäkert]** – A&P:s faktiska krav är inte bekräftat.
 
-Okända storheter som påverkar valet: antal avtal, antal användare, andel skannade dokument, befintliga licenser. De finns i listan över antaganden.
+Volymen är liten: cirka 100–150 avtal med två till nio års löptid. Befintliga avtal registreras efter hand, så ingen engångsinläsning behöver byggas (svar från A&P 2026-12-13).
+
+Okända storheter som påverkar valet: sidantal, antal användare, andel skannade dokument och befintliga licenser. De finns i listan över antaganden.
 
 ## Beslut (förslag)
 
-**Alternativ B: Power Platform för register, gränssnitt, flöden och behörighet, kompletterat med Azure-tjänster för AI-inläsning och en kodbaserad beräkningsmodul.**
+A&P ombeds godkänna del 1 och 2. Del 3 är en inriktning och kräver ett eget beslut senare.
+
+**1. Plattform: Power Platform.** Gäller nu.
 
 - Dataverse är källan till sanning för avtalsdata och behörighet.
 - Power Apps (modellbaserad app) är användargränssnittet. Power Automate sköter påminnelser och godkännandeflöden.
-- AI-inläsning sker i en Azure-tjänst (`services/extraction/`) som använder Azure AI Document Intelligence för textuttag och en språkmodell för strukturerad extraktion med källutdrag.
-- Datum- och indexberäkningar ligger som ren, testad kod (`services/indexing/`), inte som formler utspridda i flöden.
-- Copilot Studio införs först i Etapp 3 och omfattas inte av detta beslut.
+- Datum- och indexberäkningar ligger som ren, testad C#-kod (`services/calculation/`) och körs som serverregel i Dataverse, inte som formler utspridda i flöden. A&P godkände detta 2026-12-12 (`docs/systemdesign.md`).
+
+**2. Start utan AI-inläsning (Grind 1a).** Värden registreras för hand och godkänns i samma flöde som senare används för AI-förslag. Ingen Azure-prenumeration behövs. Copilot-stödd registrering kan användas som hjälp om provet mot testdatan faller väl ut (`docs/utredning-copilot-inlasning.md`).
+
+**3. Inriktning för AI-inläsning (Grind 1b): alternativ B.** En Azure-tjänst (`services/extraction/`) som använder Azure AI Document Intelligence för textuttag och en språkmodell för strukturerad extraktion med källutdrag. Alternativ B är huvudkandidat men inte beslutat. Beslutet fattas i ADR-003, när villkoren under [När inläsningen kan beslutas](#när-inläsningen-kan-beslutas) är uppfyllda.
+
+Copilot Studio införs först i Etapp 3 och omfattas inte av detta beslut.
 
 Motivering finns under Avvägningar.
 
 ## Alternativ
 
+Alternativ A och B har samma plattform för register, gränssnitt, flöden, behörighet och beräkningar. De skiljer sig bara i hur AI-inläsningen byggs. Alternativ C byter ut plattformen. Alternativ som inte utretts lika djupt står under [Övriga alternativ](#övriga-alternativ).
+
 ### Alternativ A: Enbart Power Platform
 
-Dataverse, Power Apps, Power Automate, AI Builder och Copilot Studio. Ingen egen kod utanför plattformen.
+Dataverse, Power Apps, Power Automate, AI Builder och Copilot Studio. Ingen egen kod utanför plattformen. Beräkningskoden i C# körs inne i Dataverse.
 
 | Dimension | Bedömning |
 |---|---|
 | Komplexitet | Låg till medel |
-| Kostnad | Licens per användare plus AI-förbrukning per sida/anrop |
+| Kostnad | Licens per användare plus AI-förbrukning i Copilot Credits |
 | Skalbarhet | Räcker för ett konsultbolags avtalsvolym **[Bedömning]** |
-| Förvaltning hos A&P | Bäst av de tre |
+| Förvaltning hos A&P | Minst av de tre. Beräkningskoden kräver ändå tillgång till C#-kompetens, precis som i B. |
 
 **Behörighetsmodell.** Dataverse har säkerhetsroller, affärsenheter, team och radnivååtkomst som kontrolleras på serversidan. Kolumnsäkerhet kan dölja enskilda fält, med maskering. Team kan kopplas till Entra-grupper. **[Verifierat]** Tre egenskaper måste designen ta hänsyn till:
 - Behörigheter är kumulativa. Den bredaste rollen vinner, och en roll kan inte dölja något som en annan roll ger åtkomst till. **[Verifierat]**
 - Systemadministratörer ser alltid allt, även kolumnskyddade fält. **[Verifierat]** För personalavtal betyder det att antalet administratörer i miljön är en del av behörighetsmodellen.
 - Power Automate-flöden kör med anslutningens identitet, inte nödvändigtvis slutanvändarens. Ett flöde med ett brett servicekonto kan läsa mer än mottagaren får se. **[Bedömning]** – måste hanteras i ADR-002 och testas (arbetspaket 1.2 och 1.7).
 
-**Dataplacering.** Power Platform-miljöer skapas i en vald geografi. Sverige finns som region, och makroregionen EU/EFTA omfattar Sverige. **[Verifierat]** Administratören väljer makroregion och plattformen tilldelar datacenterregion inom den. **[Verifierat]** Om A&P kan låsa en miljö till just Sverige är **[Osäkert]**. Var AI Builder-bearbetningen sker i förhållande till miljöns region är **[Osäkert]**.
+**Dataplacering.** Power Platform-miljöer skapas i en vald geografi. Sverige finns som region, och makroregionen EU/EFTA omfattar Sverige. **[Verifierat]** Administratören väljer makroregion och plattformen tilldelar datacenterregion inom den. **[Verifierat]** En miljö kan låsas till just Sverige bara om tenanten har tillägget Advanced Data Residency för samtliga Microsoft 365-platser. Annars väljer plattformen region inom EU/EFTA. **[Verifierat]**
 
-**Kostnadsdrivare.** (1) Premiumlicens per användare, eftersom Dataverse-kopplingen räknas som premiumfunktion. **[Verifierat]** (2) AI-förbrukning: dokumentbearbetning debiteras per sida, även sidor utan data. **[Verifierat]** (3) Dataverse-lagring för databas och filer, som delas i en gemensam pool för hela tenanten. **[Verifierat]** Hur AI Builder-krediter förhåller sig till Copilot-krediter i aktuell licensmodell är **[Osäkert]**.
+AI Builder-modeller ligger i miljöns region. Prompter för miljöer i Sverige och övriga EU/EFTA-regioner använder en Azure OpenAI-ändpunkt inom EU Data Boundary, alltså inte nödvändigtvis i Sverige. **[Verifierat]** Ett undantag finns: inställningen flex routing låter bearbetning ske utanför EU Data Boundary vid hög belastning. Den är på som standard för berörda tenants skapade efter 2026-03-25, och äldre tenants uppmanas att kontrollera den. **[Verifierat]** Hur A&P:s tenant är inställd är **[Osäkert]**.
 
-**Driftbarhet.** Allt levereras som en Power Platform-lösning (ALM via lösningsexport). Säkerhetsroller och kolumnprofiler följer med lösningen, men affärsenheter, team och användartilldelning måste sättas upp per miljö. **[Verifierat]** AI Builder-modeller kan för närvarande inte skapas inne i en lösning. **[Verifierat]** Enhetstester av logik i flöden och Power Fx är svaga jämfört med vanlig kod. **[Bedömning]**
+**Kostnadsdrivare.** (1) Premiumlicens per användare, eftersom Dataverse-kopplingen räknas som premiumfunktion. **[Verifierat]** Ska alla anställda läsa i appen kan alla behöva licens, så antalet användare väger tungt. **[Bedömning]** (2) AI-förbrukning: dokumentbearbetning debiteras per sida, även sidor utan data. **[Verifierat]** (3) Dataverse-lagring för databas och filer, som delas i en gemensam pool för hela tenanten. **[Verifierat]** AI Builder-krediter fasas ut: nya premiumlicenser ger inga krediter efter 2026-11-01, och befintliga krediter gäller avtalstiden ut. Därefter krävs Copilot Credits. Krediterna omvandlas inte. **[Verifierat]** Utan befintliga krediter måste A&P alltså köpa Copilot Credits för detta alternativ.
+
+**Driftbarhet.** Allt levereras som en Power Platform-lösning (ALM via lösningsexport). Säkerhetsroller och kolumnprofiler följer med lösningen, men affärsenheter, team och användartilldelning måste sättas upp per miljö. **[Verifierat]** AI Builder-modeller kan för närvarande inte skapas inne i en lösning. **[Verifierat]** Microsoft byter ut promptmodeller automatiskt när äldre modeller dras in, och svaren kan då ändras. **[Verifierat]** Enhetstester av logik i flöden och Power Fx är svaga jämfört med vanlig kod. **[Bedömning]**
 
 **Word-filer.** Två vägar finns i AI Builder:
-- *Dokumentbearbetning (tränad modell):* PDF, JPG, PNG. Inte Word. Högst 20 MB. Stöder svenska för generella dokument. Fält som delas över sidbrytning stöds inte. **[Verifierat]**
-- *Prompt med dokumentinmatning:* PDF, PNG, JPG. Word stöds om kodtolken är påslagen i promptinställningarna. Högst 50 sidor, 25 MB totalt, 100 sekunders bearbetningstid. Microsoft varnar för ofullständig extraktion ur stora dokument. Funktion för mänsklig granskning finns. **[Verifierat]**
+- *Dokumentbearbetning (tränad modell):* PDF, JPG, PNG. Inte Word. Högst 20 MB. Stöder svenska för generella dokument, men modelltypen för generella dokument finns inte i region Sverige. Eftersom plattformen väljer region är det inte säkert att den går att använda. Fält som delas över sidbrytning stöds inte. **[Verifierat]**
+- *Prompt med dokumentinmatning:* PDF, PNG, JPG. Word stöds om kodtolken är påslagen i promptinställningarna. Färre än 50 sidor, mindre än 25 MB totalt, 100 sekunders bearbetningstid. Microsoft varnar för ofullständig extraktion ur stora dokument. Funktion för mänsklig granskning finns. **[Verifierat]**
 
 Annars krävs konvertering till PDF i ett flödessteg. Vilken konverteringsväg som är stödd och tillförlitlig är **[Osäkert]**.
 
@@ -75,19 +87,19 @@ Annars krävs konvertering till PDF i ett flödessteg. Vilken konverteringsväg 
 - Snabbast till en första fungerande version.
 
 **Nackdelar**
-- 50-sidorsgränsen och tidsgränsen på 100 sekunder kan slå mot ramavtal med bilagor.
-- Svårt att uppfylla kravet på handräknade tester för datum- och indexlogik om logiken ligger i flöden.
+- Sidgränsen och tidsgränsen på 100 sekunder kan slå mot ramavtal med bilagor.
+- Modellbyten som A&P inte styr över kan ändra extraktionen utan att det märks.
 - Extraktionskvaliteten går inte att mäta mot facit lika enkelt som i kod.
 - AI-modeller ligger utanför lösningspaketeringen.
 
 **Osäkert**
 - Träffsäkerhet på svenska avtal, särskilt indexklausuler.
-- Regionlåsning till Sverige och var AI-bearbetningen sker.
-- Aktuell kreditmodell och kostnad per sida.
+- Tenantens inställningar för flex routing och för dataflytt mellan regioner.
+- Kostnad per sida med Copilot Credits.
 
-### Alternativ B: Power Platform + Azure-tjänster för AI-inläsning (rekommenderas)
+### Alternativ B: Power Platform + Azure-tjänster för AI-inläsning (huvudkandidat för Grind 1b)
 
-Som A för register, gränssnitt, flöden och behörighet. AI-inläsningen och beräkningarna flyttas till kod i Azure som Power Automate anropar.
+Som A för register, gränssnitt, flöden och behörighet. AI-inläsningen flyttas till kod i Azure som Power Automate anropar. Beräkningarna körs i Dataverse, som i A.
 
 | Dimension | Bedömning |
 |---|---|
@@ -98,25 +110,27 @@ Som A för register, gränssnitt, flöden och behörighet. AI-inläsningen och b
 
 **Behörighetsmodell.** Samma Dataverse-modell som A för allt användare ser. Tillkommer: extraktionstjänsten behöver en egen identitet (hanterad identitet) med snäv åtkomst. Den ska bara kunna läsa det dokument den fått i uppdrag att tolka och skriva *föreslagna* värden. Den ska inte kunna godkänna. **[Bedömning]** Detta är en extra åtkomstväg som måste ha egna nekandetester enligt CLAUDE.md regel 2.
 
-**Dataplacering.** Document Intelligence bearbetar data i den region där resursen skapats. Indata och resultat lagras tillfälligt i samma region och raderas efter 24 timmar, eller tidigare via API. Kundens data är logiskt isolerad. **[Verifierat]** A&P väljer alltså själv region för extraktionen, vilket ger bättre kontroll än A. Vilka modeller och API-versioner som finns i Sweden Central är **[Osäkert]** och ska kontrolleras innan regionen låses. Dataplacering för språkmodellen beror på vilken modell och driftsform som väljs, och avgörs i ett eget ADR.
+**Dataplacering.** Document Intelligence bearbetar data i den region där resursen skapats. Indata och resultat lagras tillfälligt i samma region och raderas efter 24 timmar, eller tidigare via API. Kundens data är logiskt isolerad. **[Verifierat]** A&P väljer alltså själv region för textuttaget. Skillnaden mot A har betydelse först om A&P kräver just Sverige, eftersom båda kan hållas inom EU. Vilka modeller och API-versioner som finns i Sweden Central är **[Osäkert]** och ska kontrolleras innan regionen låses. Dataplacering för språkmodellen beror på vilken modell och driftsform som väljs, och avgörs i ett eget ADR.
 
 **Kostnadsdrivare.** Licenser som A. Därutöver: sidor genom Document Intelligence, modellanrop (tokens) för strukturerad extraktion, och drift av funktionstjänsten. Omläsning av samma avtal vid förbättrad extraktion kostar igen, så resultat bör sparas. **[Bedömning]**
 
-**Driftbarhet.** Två leveransspår: Power Platform-lösningen och Azure-tjänsten. Det kräver CI/CD för båda, övervakning och hemlighetshantering (Key Vault, enligt CLAUDE.md regel 6). I gengäld blir extraktionen och beräkningarna vanlig kod som kan testas automatiskt mot `testdata/facit`, och träffsäkerheten kan mätas och följas över tid. **[Bedömning]**
+**Driftbarhet.** Två leveransspår: Power Platform-lösningen och Azure-tjänsten. Det kräver CI/CD för båda, övervakning och hemlighetshantering (Key Vault, enligt CLAUDE.md regel 6). I gengäld blir extraktionen vanlig kod som kan testas automatiskt mot `testdata/facit`, och träffsäkerheten kan mätas och följas över tid. **[Bedömning]**
 
-**Word-filer.** Document Intelligence-modellerna Read och Layout tar DOCX direkt. Förbyggda modeller (inklusive avtalsmodellen) och anpassade extraktionsmodeller tar bara PDF och bild. **[Verifierat]** Upplägget blir därför: Layout/Read för textuttag ur både PDF och Word, sedan strukturerad extraktion med språkmodell på den uttagna texten. Ingen konvertering behövs. PDF/TIFF upp till 2 000 sidor och 500 MB på betald nivå. **[Verifierat]** Om den förbyggda avtalsmodellen stöder svenska är **[Osäkert]**. Förslaget bygger inte på den.
+**Word-filer.** Document Intelligence-modellerna Read och Layout tar DOCX direkt. Förbyggda modeller (inklusive avtalsmodellen) och anpassade extraktionsmodeller tar bara PDF och bild. **[Verifierat]** Upplägget blir därför: Layout/Read för textuttag ur både PDF och Word, sedan strukturerad extraktion med språkmodell på den uttagna texten. Ingen konvertering behövs för DOCX. Äldre Word-filer (`.doc`) finns inte bland de format som anges och behöver sparas om. Hur sidnummer anges för DOCX är **[Osäkert]** och påverkar sidhänvisningen i källutdragen. PDF/TIFF upp till 2 000 sidor och 500 MB på betald nivå. **[Verifierat]** Den förbyggda avtalsmodellen stöder bara engelska (en-US). **[Verifierat]** Förslaget bygger inte på den.
 
 **Fördelar**
-- Uppfyller testkravet för datum- och indexlogik. Beräkningar blir rena funktioner med handräknade testfall.
-- Word hanteras utan konvertering. Inga 50-sidors- eller 100-sekundersgränser.
-- A&P styr själv region för AI-bearbetningen.
+- Träffsäkerheten kan mätas automatiskt mot facit vid varje ändring, och A&P styr själv när modellen byts.
+- Källutdrag kan kontrolleras maskinellt mot avtalstexten innan ett förslag visas.
+- DOCX hanteras utan konvertering. Promptgränserna för sidor och tid gäller inte.
+- A&P väljer region för textuttaget.
 - Extraktionen kan bytas ut eller förbättras utan att röra register och gränssnitt.
 - Behåller plattformens styrkor: behörighet, godkännande, påminnelser.
 
 **Nackdelar**
 - Två leveransspår och en Azure-prenumeration att förvalta.
 - En extra tjänsteidentitet att säkra och testa.
-- Mer att bygga i Etapp 1 än i A.
+- Mer att bygga än i A.
+- Förvaltningskostnaden är i stort sett densamma oavsett volym, och volymen är liten.
 
 **Osäkert**
 - Tillgängliga modeller och API-versioner i önskad svensk/EU-region.
@@ -157,38 +171,61 @@ Egen applikation (webbgränssnitt, API, databas) i Azure. Inloggning via Entra I
 **Osäkert**
 - Om A&P kan bära förvaltningen över tid.
 
+### Övriga alternativ
+
+Dessa har inte utretts lika djupt. De redovisas för att A&P ska se varför de inte föreslås.
+
+| Alternativ | För | Emot | Slutsats |
+|---|---|---|---|
+| Register i SharePoint-listor | Kan sannolikt byggas utan premiumlicens per användare. Har blivit mer aktuellt sedan alla anställda får se alla avtal, eftersom behovet av radnivåskydd har minskat. | Saknar motsvarighet till Dataverses kolumnskydd på godkännandet och serverregler i samma transaktion som ändringen. Granskningshändelser som ingen kan ändra blir svårare att åstadkomma. Personalavtal vid Grind 0b skulle kräva ett nytt plattformsval. | Föreslås inte. Bör omprövas om licenskostnaden för alla läsare blir avgörande. **[Bedömning]** |
+| Köpt färdig avtalstjänst | Ingen egen utveckling. Leverantören förvaltar. | Data lämnar A&P:s Microsoft 365-miljö. Stöd för K21, LOU-avtalens tre handlingar och A&P:s kalenderregler är inte undersökt. Uppfyller inte målet att bygga på befintliga verktyg. | Inte utrett. A&P avgör om en marknadsjämförelse behövs före Grind 0. **[Osäkert]** |
+| Copilot-stödd registrering | Kräver inte Azure och bör rymmas i A&P:s Copilot-licenser. Vilken licens A&P har är inte kontrollerat. | Ingen automatik. Kvaliteten kan bara mätas för hand. | Komplement i Grind 1a, inte en ersättning för B. Se `docs/utredning-copilot-inlasning.md`. |
+
 ## Avvägningar
 
-**Behörighet väger tyngst.** Kunden kräver hög behörighet. Dataverse ger en beprövad serversidesmodell i både A och B. I C måste den byggas. Det talar mot C, om inte A&P har krav som Dataverse inte kan uppfylla, till exempel att inte ens systemadministratörer får se personalavtal. Den frågan avgör Grind 0b och bör besvaras i ADR-002.
+**Plattformen: Dataverse framför egen webbapp.** Dataverse ger en beprövad serversidesmodell för behörighet. I C måste den byggas och förvaltas av egna utvecklare. A&P har godkänt att systemadministratörer ser alla avtal, vilket var det enda tydliga säkerhetsskälet för C. Att alla anställda får se alla avtal gör radnivåskyddet mindre viktigt i Etapp 1–3. Kvar som skäl för Dataverse är att bara Godkännare kan godkänna, att beräkningarna inte går att kringgå, att granskningshändelser inte kan ändras och att personalavtal kan tillkomma utan ombyggnad. **[Bedömning]**
 
-**A mot B handlar om testbarhet och gränser, inte om funktion.** A klarar sannolikt en första version. Tre saker talar för B:
-1. Indexberäkningarna i Etapp 2 styr fakturerade priser. Fel där kostar pengar, och kravet på handräknade tester är svårt att uppfylla med logik i flöden.
-2. Gränserna i AI Builder-prompter (50 sidor, 100 sekunder) träffar just de långa ramavtal som är viktigast.
-3. Träffsäkerheten måste kunna mätas mot facit innan A&P litar på förslagen. Det är enkelt i kod och omständligt i AI Builder.
+**Inläsningen: A mot B.** Ett skäl väger tungt och ett är villkorat:
 
-**Kostnaden för B är förvaltning.** B kräver en Azure-prenumeration och någon som äger tjänsten. Om A&P inte kan eller vill det faller B, och då är A rätt val med de begränsningar som beskrivs ovan.
+1. **Mätbar kvalitet.** Träffsäkerheten måste kunna mätas mot facit innan A&P litar på förslagen. Det är enkelt i kod och omständligt i AI Builder, där modellerna dessutom byts utan att A&P styr över det. **[Bedömning]**
+2. **Långa handlingar, om de är vanliga.** Promptgränserna i A träffar avtal på 50 sidor eller mer. Ett ramavtal under LOU består av tre handlingar som tillsammans ofta är längre (`docs/systemdesign.md`), men A&P har inte uppgett sidantal. **[Osäkert]**
 
-**Stegvis väg.** B kan börja nära A: register, behörighet, flöden och dashboard byggs i Power Platform oavsett. Skillnaden ligger i var extraktion och beräkning hamnar. Om A&P vill minska risken kan arbetspaket 1.1, 1.2 och 1.5 genomföras innan Azure-delen beslutas slutligt. **[Bedömning]**
+Testbara beräkningar var tidigare ett skäl för B. Det gäller inte längre, eftersom beräkningskoden körs i Dataverse i båda alternativen.
 
-**En risk gäller alla tre: var filerna ligger.** Underlaget föreslår SharePoint som avtalsarkiv. SharePoint har en egen behörighetsmodell som är skild från Dataverse. Med avtalsfilerna i SharePoint och registret i Dataverse finns två behörighetsmodeller som måste hållas i synk, och en användare som nekas i appen kan ändå hitta filen via SharePoint-sökning eller Microsoft 365 Copilot. Detta ADR tar inte ställning, men ADR-002 måste välja en av två vägar: filer i Dataverse (en behörighetsmodell, men lagringskostnad), eller filer i SharePoint med behörighet som styrs från samma Entra-grupper och testas separat. **[Bedömning]**
+**Volymen talar för att vänta.** Med 100–150 avtal är det inte givet att en automatisk inläsning betalar sig. B kräver en Azure-prenumeration, två leveransspår, övervakning och en utsedd förvaltare, oavsett hur få avtal som läses in. Nyttan ska vägas mot arbetet att registrera för hand, och det arbetet är inte mätt. **[Bedömning]** Därför föreslås att Grind 1a genomförs först och får ge underlaget.
+
+**Om A&P inte skaffar Azure.** Då fortsätter A&P med manuell eller Copilot-stödd registrering. AI Builder enligt A är en möjlighet om sidantalet visar sig ligga under gränsen, men rekommenderas inte som automatisk ersättning. Systemet är användbart även utan AI-inläsning, eftersom bevakning och påminnelser inte beror på den.
+
+### När inläsningen kan beslutas
+
+ADR-003 skrivs när följande finns:
+
+1. Uppmätt tid för att registrera ett avtal för hand, och med Copilot, från Grind 1a.
+2. Sidantal och andel skannade avtal (antagande 3 och 6).
+3. Besked om Azure-prenumeration och en namngiven förvaltare (antagande 1).
+4. En kostnadsberäkning på A&P:s volym, med aktuella priser.
+
+**En risk gäller alla tre: var filerna ligger.** Underlaget föreslår SharePoint som avtalsarkiv. SharePoint har en egen behörighetsmodell som är skild från Dataverse. Med avtalsfilerna i SharePoint och registret i Dataverse finns två behörighetsmodeller som måste hållas i synk, och en användare som nekas i appen kan ändå hitta filen via SharePoint-sökning eller Microsoft 365 Copilot. A&P har godkänt SharePoint som fillagring. ADR-002 beskriver hur behörigheten styrs från samma Entra-grupper på båda ställen och testas separat. Risken minskar när alla anställda får se alla avtal, men den kommer tillbaka om personalavtal införs. **[Bedömning]**
 
 ## Konsekvenser
 
-Om B väljs:
+Om del 1 och 2 godkänns:
 
-- **Enklare:** testning av extraktion och beräkning, Word-hantering, regionkontroll för AI, utbyte av AI-komponent.
-- **Svårare:** två leveransspår, en extra tjänsteidentitet, krav på Azure-förvaltning.
-- **Måste omprövas:** val av språkmodell (eget ADR före arbetspaket 1.3), fillagring och behörighetsmodell (ADR-002), samt om personalavtal kräver hårdare isolering än Dataverse ger (Grind 0b).
-- **Påverkar repot:** strukturen i CLAUDE.md (`solution/`, `services/extraction/`, `services/indexing/`) gäller. Vid val av A utgår `services/` och CLAUDE.md regel 4 måste få en annan lösning.
+- **Enklare:** Etapp 1 kan byggas till Grind 1a utan Azure. Behörighet, godkännande och logg finns i plattformen. Beräkningarna kan testas utan miljö.
+- **Svårare:** registreringen görs för hand tills vidare. Beräkningskoden kräver C#-kompetens i förvaltningen.
+- **Avgörs senare:** om och hur AI-inläsning byggs, inklusive språkmodell (ADR-003), samt om personalavtal kräver hårdare isolering än Dataverse ger (Grind 0b).
+- **Påverkar repot:** `solution/` och `services/calculation/` gäller. `services/extraction/` skapas först om B beslutas. `services/indexing/` i CLAUDE.md har ersatts av `services/calculation/` (`docs/datumberakning.md`).
+
+Om B senare beslutas tillkommer ett andra leveransspår, en tjänsteidentitet att säkra och testa, och krav på Azure-förvaltning.
 
 ## Antaganden som A&P måste bekräfta
 
 | # | Antagande | Påverkar |
 |---|---|---|
-| 1 | A&P har, eller kan skaffa, en Azure-prenumeration och någon (intern eller partner) som förvaltar en liten tjänst där. | Avgör B mot A |
+| 1 | A&P har, eller kan skaffa, en Azure-prenumeration och någon (intern eller partner) som förvaltar en liten tjänst där. | Om B kan byggas (ADR-003). Blockerar inte del 1 och 2. |
 | 2 | Avtalsdata ska ligga inom EU. Krav på just Sverige? | Regionval, miljöuppsättning |
 | 3 | Ungefärligt antal avtal i dag, tillkommande per år, och typiskt sidantal. Finns avtal över 50 sidor? | AI-kostnad, A:s gränser |
-| 4 | Antal användare, och hur många som ska kunna godkänna extraherade värden. | Licenskostnad, roller |
+| 4 | Antal användare, och hur många som ska kunna godkänna värden. Ska alla anställda läsa i appen? | Licenskostnad, roller, valet mot SharePoint-listor |
 | 5 | Vilka licenser A&P redan har (Microsoft 365-nivå, Power Apps Premium, Copilot). | Kostnadsbild |
 | 6 | Andel skannade avtal kontra digitalt skapade PDF/Word. | Extraktionskvalitet, OCR-risk |
 | 7 | Får systemadministratörer i miljön se alla avtal? Gäller samma svar för framtida personalavtal? | ADR-002, Grind 0b, A/B mot C |
@@ -201,27 +238,52 @@ Om B väljs:
 | # | Svar | Konsekvens |
 |---|---|---|
 | 1 | Nej, A&P har ingen Azure-prenumeration i dag. Frågan om att skaffa en är öppen. | Alternativ B förutsätter en prenumeration och en utsedd förvaltare. Beslut krävs före arbetspaket 1.3. Arbetspaket 1.1, 1.2 och 1.5 kan byggas utan Azure. |
-| 1 (uppdaterat 2026-12-12) | Ingen Azure-prenumeration nu, kanske senare. | Arbetspaket 1.3 skjuts upp. Övriga arbetspaket i Etapp 1 byggs utan Azure, se `docs/systemdesign.md`. Rekommendationen om alternativ B står kvar för den dag inläsningen ska byggas. |
+| 1 (uppdaterat 2026-12-12) | Ingen Azure-prenumeration nu, kanske senare. | Arbetspaket 1.3 skjuts upp. Övriga arbetspaket i Etapp 1 byggs utan Azure, se `docs/systemdesign.md`. Rekommendationen om alternativ B står kvar för den dag inläsningen ska byggas. (Preciserat 2026-12-27: B är huvudkandidat och beslutas i ADR-003.) |
+| 1 (uppdaterat 2026-12-13) | A&P utreder Azure. | Oförändrat: arbetspaket 1.3 väntar. |
 | 7 | Ja, systemadministratörer får se alla avtal. | Dataverse-modellen räcker för Etapp 1–3. Alternativ C behövs inte av behörighetsskäl. Om svaret även gäller framtida personalavtal bekräftas vid Grind 0b. |
 | 8 | SharePoint är godkänt som fillagring. | ADR-002 ska utgå från filer i SharePoint och registret i Dataverse. Behörigheten ska styras från samma Entra-grupper på båda ställen och testas separat, inklusive sökning. Microsoft 365 Copilot används i tenanten (svar 2026-12-12), se ADR-002. |
 | 10 | Ja. I stort sett alla avtal är offentlig handling, och inga sekretessavtal hindrar. | Avtalstext får skickas till en språkmodell i Azure inom EU. De avtal som inte är offentliga behöver en känslighetsmarkering i datamodellen. |
 
 Antagande 3 (delvis, 2026-12-13): cirka 100–150 avtal med två till nio års löptid. Sidantal är inte besvarat.
 
+Nytt besked 2026-12-13: alla anställda får se alla avtal. Förslaget till förenklad behörighetsmodell står i ADR-002 och väntar på A&P:s bekräftelse.
+
 Antagande 2, 4–6 och 9 är inte besvarade.
 
 ## Åtgärder
 
-1. [ ] A&P besvarar antagandena 1–10. Nummer 1, 7, 8 och 10 är blockerande.
-2. [ ] Verifiera de punkter som är märkta **[Osäkert]**: regionlåsning för Power Platform-miljö, var AI Builder bearbetar data, modelltillgång i Sweden Central, aktuell kreditmodell.
-3. [ ] Skriv ADR-002 (behörighetsmodell och fillagring) med hotbild.
-4. [ ] Skriv ADR-003 (val av språkmodell och driftsform för extraktionen) före arbetspaket 1.3.
-5. [ ] Hämta aktuella priser från Microsofts prislistor och räkna på A&P:s volym när antagande 3–5 är besvarade.
-6. [ ] Uppdatera öppen fråga B i `docs/etapp-plan.md` när detta ADR är godkänt: Word hanteras via textuttag med Layout/Read, ingen konvertering.
+Före godkännande vid Grind 0:
+
+1. [ ] A&P besvarar antagande 4, 5 och 9: antal användare, befintliga licenser och vem som godkänner.
+2. [ ] Räkna på licenskostnaden för del 1 med aktuella priser, när antagande 4 och 5 är besvarade.
+3. [ ] A&P avgör om en marknadsjämförelse med färdiga avtalstjänster behövs.
+4. [ ] A&P besvarar antagande 2. Krävs just Sverige behövs Advanced Data Residency, och det påverkar kostnaden.
+
+Före ADR-003:
+
+5. [ ] Mät tid per registrerat avtal under Grind 1a och ta in svar på antagande 1, 3 och 6.
+6. [ ] A&P:s IT kontrollerar inställningarna för flex routing och dataflytt mellan regioner. Det gäller även Copilot-stödd registrering och görs därför innan den används.
+7. [ ] Kontrollera i Azure-portalen eller på Azures regionsida om Document Intelligence v4.0 med Read och Layout finns i Sweden Central. Microsoft Learn ger inte besked.
+8. [ ] Skriv ADR-003 (inläsningsväg, språkmodell och driftsform).
+
+Klart eller följdändring:
+
+9. [x] ADR-002 (behörighetsmodell och fillagring) är skriven och väntar på godkännande.
+10. [ ] Uppdatera arbetspaket 1.3 och öppen fråga B i `docs/etapp-plan.md` när detta ADR är godkänt: väljs B behövs ingen konvertering av DOCX till PDF.
+
+## Ändringar i revisionen 2026-12-27
+
+Revisionen bygger på en granskning av ADR:n mot A&P:s svar, övriga projektdokument och Microsofts dokumentation.
+
+- Beslutet är delat i tre delar. Tidigare rekommenderades B i sin helhet, trots att A&P saknar Azure-prenumeration. Texten sa dessutom både att B föll utan Azure och att B stod kvar.
+- Testbara beräkningar är struket som skäl för B, eftersom beräkningskoden körs i Dataverse.
+- Volymen är vägd in, och villkor för beslut om inläsning är tillagda.
+- SharePoint-listor, köpt avtalstjänst och Copilot-stödd registrering är tillagda som alternativ.
+- Uppgifterna om region, AI-bearbetning, AI Builder-krediter och den förbyggda avtalsmodellens språk är verifierade. De var tidigare märkta **[Osäkert]**.
 
 ## Källor
 
-Hämtade från Microsoft Learn 2026-12-11.
+Hämtade från Microsoft Learn 2026-12-11, om inget annat anges.
 
 - Document Intelligence, filformat per modell: https://learn.microsoft.com/azure/ai-services/document-intelligence/prebuilt/read?view=doc-intel-4.0.0#input-requirements-v4
 - Document Intelligence, anpassade modeller: https://learn.microsoft.com/azure/ai-services/document-intelligence/train/custom-neural?view=doc-intel-4.0.0#input-requirements
@@ -236,3 +298,13 @@ Hämtade från Microsoft Learn 2026-12-11.
 - Power Platform, datacenterregioner: https://learn.microsoft.com/power-platform/admin/new-datacenter-regions
 - Power Automate, licensfrågor och Dataverse-kapacitet: https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs
 - Dataverse-kopplingen som premiumfunktion: https://learn.microsoft.com/power-platform/admin/view-license-consumption-power-automate
+
+Tillagda eller kontrollerade på nytt vid revisionen, hämtade 2026-12-25 till 2026-12-27:
+
+- Makroregioner och villkor för val av datacenterregion: https://learn.microsoft.com/power-platform/admin/macro-regions
+- Var prompter bearbetas, dataflytt mellan regioner och flex routing: https://learn.microsoft.com/power-platform/admin/geographical-availability-copilot
+- AI Builder, funktioner per region: https://learn.microsoft.com/ai-builder/availability-region
+- AI Builder-krediter fasas ut: https://learn.microsoft.com/ai-builder/endofaibcredits
+- Promptmodeller per region och automatiska modellbyten: https://learn.microsoft.com/microsoft-copilot-studio/prompt-model-availability
+- Prompter, indata och begränsningar: https://learn.microsoft.com/microsoft-copilot-studio/add-inputs-prompt#limitations
+- Document Intelligence, språkstöd för förbyggda modeller: https://learn.microsoft.com/azure/ai-services/document-intelligence/language-support/prebuilt?view=doc-intel-4.0.0

@@ -80,7 +80,7 @@ Samtycke föreslås inte som grund. Anställda står i beroendeställning till a
 
 | Flöde | Från | Till | Innehåll | Plats |
 |---|---|---|---|---|
-| Registrering | Användare | Dataverse | Avtalsuppgifter, hänvisning till användare | Power Platform-miljö i vald region. Om miljön kan låsas till Sverige är inte verifierat (ADR-001). |
+| Registrering | Användare | Dataverse | Avtalsuppgifter, hänvisning till användare | Power Platform-miljö i vald region. Miljön kan låsas till Sverige bara med tillägget Advanced Data Residency, annars väljer plattformen region inom EU/EFTA (ADR-001). |
 | Filuppladdning | Användare | Dataverse tillfälligt, sedan SharePoint | Avtalsfil, eventuellt med maskade CV | A&P:s Microsoft 365-tenant |
 | Påminnelse | Flöde | Outlook, Teams | Mottagare, åtgärd, för nivå Normal även avtalsuppgifter | Tenanten |
 | Loggning | Dataverse, SharePoint | Purview | Användare, tidpunkt, vad som lästs | Tenanten. 180 dagars standardlagring (ADR-002). |
