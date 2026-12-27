@@ -95,6 +95,7 @@ Inga uppgifter lämnas ut till andra mottagare. Inga uppgifter om riktiga person
 |---|---|
 | Microsoft som biträde | Regleras av Microsofts dataskyddsavtal, som gäller för A&P:s befintliga Microsoft 365. **[A&P bekräftar att avtalet finns och omfattar Power Platform och Copilot]** |
 | Överföring till tredjeland | Microsoft anger att trafik från EU-kunder stannar inom EU Data Boundary, med angivna undantag. Vilka undantag som gäller A&P:s tenant är inte kontrollerat. **[A&P: IT-ansvarig]** |
+| Krav från A&P 2026-12-27 | Bearbetning inom EU godtas. USA godtas bara om personuppgifter är maskade och stannar i A&P:s egen miljö. Tolkning och följder står i ADR-001. Dataskyddsombudet bör pröva en eventuell överföring till USA. |
 | Leverantören av systemet | Om leverantören får åtkomst till test- eller produktionsmiljö med riktiga uppgifter är den biträde, och ett biträdesavtal krävs. **[Ska bekräftas]** Utveckling sker i dag bara med syntetisk data. |
 | Utvecklingsverktyg | Riktiga avtal får inte laddas upp till utvecklingsverktyg eller AI-tjänster utanför A&P:s tenant utan eget beslut. Regeln finns i `CLAUDE.md`. |
 

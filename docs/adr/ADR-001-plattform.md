@@ -23,11 +23,13 @@ Krav som styr plattformsvalet:
 3. **Testbar beräkningslogik.** Datum- och indexberäkningar ska ha tester med handräknade fall (CLAUDE.md regel 4).
 4. **PDF och Word.** Avtal finns i båda formaten, sannolikt även som skannade PDF:er.
 5. **Lite administration.** A&P ska kunna förvalta lösningen utan egen utvecklingsavdelning. **[Bedömning]** – A&P:s förvaltningsförmåga är inte bekräftad, se Antaganden.
-6. **Dataplacering.** Avtalsdata ska ligga inom EU, helst Sverige. **[Osäkert]** – A&P:s faktiska krav är inte bekräftat.
+6. **Dataplacering.** Avtalsdata får ligga inom EU. Bearbetning i USA godtas bara om personuppgifter maskas först och stannar i A&P:s egen miljö (svar från A&P 2026-12-27).
 
 Volymen är liten: cirka 100–150 avtal med två till nio års löptid. Befintliga avtal registreras efter hand, så ingen engångsinläsning behöver byggas (svar från A&P 2026-12-13).
 
-Okända storheter som påverkar valet: sidantal, antal användare, andel skannade dokument och befintliga licenser. De finns i listan över antaganden.
+Systemet startar med ett tiotal användare (svar från A&P 2026-12-27).
+
+Okända storheter som påverkar valet: sidantal, andel skannade dokument och befintliga licenser. De finns i listan över antaganden.
 
 ## Beslut (förslag)
 
@@ -71,7 +73,7 @@ Dataverse, Power Apps, Power Automate, AI Builder och Copilot Studio. Ingen egen
 
 AI Builder-modeller ligger i miljöns region. Prompter för miljöer i Sverige och övriga EU/EFTA-regioner använder en Azure OpenAI-ändpunkt inom EU Data Boundary, alltså inte nödvändigtvis i Sverige. **[Verifierat]** Ett undantag finns: inställningen flex routing låter bearbetning ske utanför EU Data Boundary vid hög belastning. Den är på som standard för berörda tenants skapade efter 2026-03-25, och äldre tenants uppmanas att kontrollera den. **[Verifierat]** Hur A&P:s tenant är inställd är **[Osäkert]**.
 
-**Kostnadsdrivare.** (1) Premiumlicens per användare, eftersom Dataverse-kopplingen räknas som premiumfunktion. **[Verifierat]** Ska alla anställda läsa i appen kan alla behöva licens, så antalet användare väger tungt. **[Bedömning]** (2) AI-förbrukning: dokumentbearbetning debiteras per sida, även sidor utan data. **[Verifierat]** (3) Dataverse-lagring för databas och filer, som delas i en gemensam pool för hela tenanten. **[Verifierat]** AI Builder-krediter fasas ut: nya premiumlicenser ger inga krediter efter 2026-11-01, och befintliga krediter gäller avtalstiden ut. Därefter krävs Copilot Credits. Krediterna omvandlas inte. **[Verifierat]** Utan befintliga krediter måste A&P alltså köpa Copilot Credits för detta alternativ.
+**Kostnadsdrivare.** (1) Premiumlicens per användare, eftersom Dataverse-kopplingen räknas som premiumfunktion. **[Verifierat]** Varje användare av en modellbaserad app behöver premiumrättigheter för Power Apps. Rättigheterna som ingår i Microsoft 365 räcker inte. Från februari 2027 stoppas användare utan rätt licens från att öppna appen. **[Verifierat]** Kostnaden följer därför antalet appanvändare, se [Licenser](#licenser-som-påverkar-beslutet). (2) AI-förbrukning: dokumentbearbetning debiteras per sida, även sidor utan data. **[Verifierat]** (3) Dataverse-lagring för databas och filer, som delas i en gemensam pool för hela tenanten. **[Verifierat]** AI Builder-krediter fasas ut: nya premiumlicenser ger inga krediter efter 2026-11-01, och befintliga krediter gäller avtalstiden ut. Därefter krävs Copilot Credits. Krediterna omvandlas inte. **[Verifierat]** Utan befintliga krediter måste A&P alltså köpa Copilot Credits för detta alternativ.
 
 **Driftbarhet.** Allt levereras som en Power Platform-lösning (ALM via lösningsexport). Säkerhetsroller och kolumnprofiler följer med lösningen, men affärsenheter, team och användartilldelning måste sättas upp per miljö. **[Verifierat]** AI Builder-modeller kan för närvarande inte skapas inne i en lösning. **[Verifierat]** Microsoft byter ut promptmodeller automatiskt när äldre modeller dras in, och svaren kan då ändras. **[Verifierat]** Enhetstester av logik i flöden och Power Fx är svaga jämfört med vanlig kod. **[Bedömning]**
 
@@ -177,8 +179,8 @@ Dessa har inte utretts lika djupt. De redovisas för att A&P ska se varför de i
 
 | Alternativ | För | Emot | Slutsats |
 |---|---|---|---|
-| Register i SharePoint-listor | Kan sannolikt byggas utan premiumlicens per användare. Har blivit mer aktuellt sedan alla anställda får se alla avtal, eftersom behovet av radnivåskydd har minskat. | Saknar motsvarighet till Dataverses kolumnskydd på godkännandet och serverregler i samma transaktion som ändringen. Granskningshändelser som ingen kan ändra blir svårare att åstadkomma. Personalavtal vid Grind 0b skulle kräva ett nytt plattformsval. | Föreslås inte. Bör omprövas om licenskostnaden för alla läsare blir avgörande. **[Bedömning]** |
-| Köpt färdig avtalstjänst | Ingen egen utveckling. Leverantören förvaltar. | Data lämnar A&P:s Microsoft 365-miljö. Stöd för K21, LOU-avtalens tre handlingar och A&P:s kalenderregler är inte undersökt. Uppfyller inte målet att bygga på befintliga verktyg. | Inte utrett. A&P avgör om en marknadsjämförelse behövs före Grind 0. **[Osäkert]** |
+| Register i SharePoint-listor | Kan sannolikt byggas utan premiumlicens per användare. Har blivit mer aktuellt sedan alla anställda får se alla avtal, eftersom behovet av radnivåskydd har minskat. | Saknar motsvarighet till Dataverses kolumnskydd på godkännandet och serverregler i samma transaktion som ändringen. Granskningshändelser som ingen kan ändra blir svårare att åstadkomma. Personalavtal vid Grind 0b skulle kräva ett nytt plattformsval. | Föreslås inte. Med ett tiotal användare är licenskostnaden sannolikt inte avgörande. Bör omprövas om alla anställda ska använda appen. **[Bedömning]** |
+| Köpt färdig avtalstjänst | Ingen egen utveckling. Leverantören förvaltar. Flera tjänster uppges köra i kundens egen Microsoft 365. | Uppgift om stöd för K21, LOU-avtalens tre handlingar och A&P:s kalenderregler har inte hittats. Tjänster i leverantörens moln är svåra att förena med kravet att personuppgifter stannar hos A&P. | Första genomgång klar, se `docs/utredning-avtalstjanster.md`. Två eller tre leverantörer bör frågas före Grind 0. **[Osäkert]** |
 | Copilot-stödd registrering | Kräver inte Azure och bör rymmas i A&P:s Copilot-licenser. Vilken licens A&P har är inte kontrollerat. | Ingen automatik. Kvaliteten kan bara mätas för hand. | Komplement i Grind 1a, inte en ersättning för B. Se `docs/utredning-copilot-inlasning.md`. |
 
 ## Avvägningar
@@ -195,6 +197,32 @@ Testbara beräkningar var tidigare ett skäl för B. Det gäller inte längre, e
 **Volymen talar för att vänta.** Med 100–150 avtal är det inte givet att en automatisk inläsning betalar sig. B kräver en Azure-prenumeration, två leveransspår, övervakning och en utsedd förvaltare, oavsett hur få avtal som läses in. Nyttan ska vägas mot arbetet att registrera för hand, och det arbetet är inte mätt. **[Bedömning]** Därför föreslås att Grind 1a genomförs först och får ge underlaget.
 
 **Om A&P inte skaffar Azure.** Då fortsätter A&P med manuell eller Copilot-stödd registrering. AI Builder enligt A är en möjlighet om sidantalet visar sig ligga under gränsen, men rekommenderas inte som automatisk ersättning. Systemet är användbart även utan AI-inläsning, eftersom bevakning och påminnelser inte beror på den.
+
+### Licenser som påverkar beslutet
+
+Frågan gäller fyra slags licenser. A&P:s IT kan läsa av dem i administrationscentret för Microsoft 365.
+
+| Licens | Vad A&P behöver ange | Vad den påverkar |
+|---|---|---|
+| Microsoft 365 | Vilken plan och antal användare | SharePoint, Teams, Outlook och standardkopplingar i Power Automate. Räcker inte för Dataverse-appen. **[Verifierat]** |
+| Power Apps Premium | Om någon redan har den | Krävs för var och en som öppnar appen. Avgör den löpande kostnaden för del 1. Licensen per app säljs inte längre till nya kunder i vissa säljkanaler. **[Verifierat]** |
+| Power Automate | Om Premium eller Process finns | Schemalagda flöden mot Dataverse, till exempel påminnelser. Då räcker det att flödets ägare har rätt licens, eller att flödet har en Process-licens. Den som bara får en påminnelse behöver ingen. **[Verifierat]** |
+| Microsoft 365 Copilot | Vilken licens och vilka som har den | Om Copilot-stödd registrering kan användas i Grind 1a |
+
+Azure är ingen licens av samma slag, utan en prenumeration som betalas efter förbrukning. Den behövs för alternativ B. Med en Azure-prenumeration kan appen också betalas per aktiv användare och månad i stället för med fasta licenser. **[Verifierat]** Det kan passa om många läser sällan.
+
+Anställda utan appen kan fortfarande läsa avtalsfilerna i SharePoint, om A&P vill det. De ser då inte registrets datum och åtgärder.
+
+### Dataplacering och maskning
+
+A&P godtar EU, och även USA om personuppgifter maskas och ersätts med en hänvisning tillbaka till A&P:s egen miljö. Kravet tolkas så här och ska bekräftas av A&P:
+
+- Avtalsfilerna med personuppgifter ligger i A&P:s Microsoft 365. Registret i Dataverse ligger inom EU och hänvisar till filen, inte till personen.
+- Text som skickas till en tjänst utanför EU ska vara maskad *innan* den skickas. Dagens design maskerar namn i källutdrag efter att modellen har läst texten (`docs/systemdesign.md`). Det räcker inte för en modell i USA.
+- Textuttaget läser filen omaskad och måste därför ske inom EU.
+- Automatisk maskning missar ibland namn. Den minskar risken men är ingen garanti. **[Bedömning]**
+
+**Rekommendation:** håll all bearbetning inom EU även i fortsättningen. Då behövs ingen maskning före modellanropet, och risken med felaktig maskning försvinner. USA är en reserv om den modell som behövs inte finns inom EU. Copilot läser hela filen omaskad, så flex routing bör vara avstängd innan Copilot används på riktiga avtal. **[Bedömning]** Dataskyddsombudet bör pröva en eventuell överföring till USA innan den används.
 
 ### När inläsningen kan beslutas
 
@@ -246,18 +274,28 @@ Om B senare beslutas tillkommer ett andra leveransspår, en tjänsteidentitet at
 
 Antagande 3 (delvis, 2026-12-13): cirka 100–150 avtal med två till nio års löptid. Sidantal är inte besvarat.
 
+### Svar från A&P 2026-12-27
+
+| # | Svar | Konsekvens |
+|---|---|---|
+| 2 | EU godtas. USA godtas om avtalshanteraren maskar personuppgifter och hänvisar tillbaka till A&P:s egen server. | Advanced Data Residency behövs inte. Miljön skapas i makroregionen EU/EFTA. Se [Dataplacering och maskning](#dataplacering-och-maskning). Om "vår server" avser Microsoft 365 (SharePoint) eller en lokal server ska bekräftas. En lokal server kräver en annan fillagring än ADR-002. |
+| 4 | Ett tiotal användare till att börja med. | Dimensionering för cirka tio appanvändare. Alla anställda får fortfarande se avtalen, men behöver inte appen från start. Hur många som ska kunna godkänna är inte besvarat. |
+| 5 | Motfråga: vilka licenser avses, och vad påverkar de? | Förklarat under [Licenser](#licenser-som-påverkar-beslutet). A&P:s IT lämnar uppgifterna. |
+| 9 | IT. | IT godkänner behörighetsmodellen och tar emot säkerhetsgranskningen. IT-ansvarig är också avtalsadministratör (ADR-002) och granskar då delvis sin egen roll. Förslag: ytterligare en person, till exempel VD, godkänner tillsammans med IT. |
+| – | Ja till en jämförelse med färdiga avtalstjänster. | Se `docs/utredning-avtalstjanster.md`. |
+
 Nytt besked 2026-12-13: alla anställda får se alla avtal. Förslaget till förenklad behörighetsmodell står i ADR-002 och väntar på A&P:s bekräftelse.
 
-Antagande 2, 4–6 och 9 är inte besvarade.
+Antagande 5 och 6 är inte besvarade.
 
 ## Åtgärder
 
 Före godkännande vid Grind 0:
 
-1. [ ] A&P besvarar antagande 4, 5 och 9: antal användare, befintliga licenser och vem som godkänner.
-2. [ ] Räkna på licenskostnaden för del 1 med aktuella priser, när antagande 4 och 5 är besvarade.
-3. [ ] A&P avgör om en marknadsjämförelse med färdiga avtalstjänster behövs.
-4. [ ] A&P besvarar antagande 2. Krävs just Sverige behövs Advanced Data Residency, och det påverkar kostnaden.
+1. [ ] A&P:s IT lämnar uppgift om befintliga licenser (antagande 5).
+2. [ ] Räkna på licenskostnaden för ett tiotal användare med aktuella priser.
+3. [ ] Skicka frågorna i `docs/utredning-avtalstjanster.md` till två eller tre leverantörer och jämför svaren.
+4. [ ] A&P bekräftar vad "vår server" avser, och tolkningen av maskningskravet.
 
 Före ADR-003:
 
@@ -279,6 +317,7 @@ Revisionen bygger på en granskning av ADR:n mot A&P:s svar, övriga projektdoku
 - Testbara beräkningar är struket som skäl för B, eftersom beräkningskoden körs i Dataverse.
 - Volymen är vägd in, och villkor för beslut om inläsning är tillagda.
 - SharePoint-listor, köpt avtalstjänst och Copilot-stödd registrering är tillagda som alternativ.
+- A&P:s svar 2026-12-27 om användare, dataplacering, godkännare och marknadsjämförelse är införda, med avsnitt om licenser och maskning.
 - Uppgifterna om region, AI-bearbetning, AI Builder-krediter och den förbyggda avtalsmodellens språk är verifierade. De var tidigare märkta **[Osäkert]**.
 
 ## Källor
@@ -307,4 +346,8 @@ Tillagda eller kontrollerade på nytt vid revisionen, hämtade 2026-12-25 till 2
 - AI Builder-krediter fasas ut: https://learn.microsoft.com/ai-builder/endofaibcredits
 - Promptmodeller per region och automatiska modellbyten: https://learn.microsoft.com/microsoft-copilot-studio/prompt-model-availability
 - Prompter, indata och begränsningar: https://learn.microsoft.com/microsoft-copilot-studio/add-inputs-prompt#limitations
+- Power Apps, licenskrav för modellbaserade appar: https://learn.microsoft.com/power-platform/admin/powerapps-licensing-faq
+- Power Platform, licensöversikt och rättigheter i Microsoft 365: https://learn.microsoft.com/power-platform/admin/pricing-billing-skus
+- Power Automate, vem som behöver licens: https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs
+- Betalning efter användning via Azure: https://learn.microsoft.com/power-platform/admin/pay-as-you-go-overview
 - Document Intelligence, språkstöd för förbyggda modeller: https://learn.microsoft.com/azure/ai-services/document-intelligence/language-support/prebuilt?view=doc-intel-4.0.0
