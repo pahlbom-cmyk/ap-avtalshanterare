@@ -223,7 +223,7 @@ A&P godtar EU, och även USA om personuppgifter maskas och ersätts med en hänv
 - Textuttaget läser filen omaskad och måste därför ske inom EU.
 - Automatisk maskning missar ibland namn. Den minskar risken men är ingen garanti. **[Bedömning]**
 
-**Förslag till uppdelning mellan SharePoint och lokal server.** A&P har angett att båda är möjliga. Uppdelningen nedan är vårt förslag och ska bekräftas.
+**Uppdelning mellan SharePoint och lokal server.** Godkänd av A&P 2026-12-27.
 
 | Innehåll | Plats | Skäl |
 |---|---|---|
@@ -291,7 +291,7 @@ Antagande 3 (delvis, 2026-12-13): cirka 100–150 avtal med två till nio års l
 
 | # | Svar | Konsekvens |
 |---|---|---|
-| 2 | EU godtas. USA godtas om avtalshanteraren maskar personuppgifter och hänvisar tillbaka till A&P:s egen server. | Advanced Data Residency behövs inte. Miljön skapas i makroregionen EU/EFTA. Se [Dataplacering och maskning](#dataplacering-och-maskning). Både Microsoft 365 (SharePoint) och en lokal server är möjliga, för olika tillämpningar (preciserat 2026-12-27). Förslag till uppdelning står i samma avsnitt. |
+| 2 | EU godtas. USA godtas om avtalshanteraren maskar personuppgifter och hänvisar tillbaka till A&P:s egen server. | Advanced Data Residency behövs inte. Miljön skapas i makroregionen EU/EFTA. Se [Dataplacering och maskning](#dataplacering-och-maskning). Både Microsoft 365 (SharePoint) och en lokal server är möjliga, för olika tillämpningar (preciserat 2026-12-27). Uppdelningen godkändes 2026-12-27 och står i samma avsnitt. |
 | 4 | Ett tiotal användare till att börja med. | Dimensionering för cirka tio appanvändare. Alla anställda får fortfarande se avtalen, men behöver inte appen från start. Hur många som ska kunna godkänna är inte besvarat. |
 | 5 | Motfråga: vilka licenser avses, och vad påverkar de? | Förklarat under [Licenser](#licenser-som-påverkar-beslutet). A&P:s IT lämnar uppgifterna. |
 | 9 | IT. | IT godkänner behörighetsmodellen och tar emot säkerhetsgranskningen. IT-ansvarig är också avtalsadministratör (ADR-002) och granskar då delvis sin egen roll. Förslag: ytterligare en person, till exempel VD, godkänner tillsammans med IT. |
@@ -308,7 +308,7 @@ Före godkännande vid Grind 0:
 1. [ ] A&P:s IT lämnar uppgift om befintliga licenser (antagande 5).
 2. [ ] Räkna på licenskostnaden för ett tiotal användare med aktuella priser.
 3. [ ] Skicka frågorna i `docs/utredning-avtalstjanster.md` till två eller tre leverantörer och jämför svaren.
-4. [ ] A&P bekräftar uppdelningen mellan SharePoint och lokal server, och tolkningen av maskningskravet.
+4. [ ] A&P bekräftar tolkningen av maskningskravet. (Uppdelningen mellan SharePoint och lokal server godkändes 2026-12-27.)
 
 Före ADR-003:
 
