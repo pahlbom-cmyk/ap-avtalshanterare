@@ -80,7 +80,7 @@ Samtycke föreslås inte som grund. Anställda står i beroendeställning till a
 
 | Flöde | Från | Till | Innehåll | Plats |
 |---|---|---|---|---|
-| Registrering | Användare | Dataverse | Avtalsuppgifter, hänvisning till användare | Power Platform-miljö i vald region. Om miljön kan låsas till Sverige är inte verifierat (ADR-001). |
+| Registrering | Användare | Dataverse | Avtalsuppgifter, hänvisning till användare | Power Platform-miljö i vald region. Miljön kan låsas till Sverige bara med tillägget Advanced Data Residency, annars väljer plattformen region inom EU/EFTA (ADR-001). |
 | Filuppladdning | Användare | Dataverse tillfälligt, sedan SharePoint | Avtalsfil, eventuellt med maskade CV | A&P:s Microsoft 365-tenant |
 | Påminnelse | Flöde | Outlook, Teams | Mottagare, åtgärd, för nivå Normal även avtalsuppgifter | Tenanten |
 | Loggning | Dataverse, SharePoint | Purview | Användare, tidpunkt, vad som lästs | Tenanten. 180 dagars standardlagring (ADR-002). |
@@ -95,6 +95,8 @@ Inga uppgifter lämnas ut till andra mottagare. Inga uppgifter om riktiga person
 |---|---|
 | Microsoft som biträde | Regleras av Microsofts dataskyddsavtal, som gäller för A&P:s befintliga Microsoft 365. **[A&P bekräftar att avtalet finns och omfattar Power Platform och Copilot]** |
 | Överföring till tredjeland | Microsoft anger att trafik från EU-kunder stannar inom EU Data Boundary, med angivna undantag. Vilka undantag som gäller A&P:s tenant är inte kontrollerat. **[A&P: IT-ansvarig]** |
+| Krav från A&P 2026-12-27 | Bearbetning inom EU godtas. USA godtas bara om personuppgifter är maskade och stannar i A&P:s egen miljö. Tolkning och följder står i ADR-001. Dataskyddsombudet bör pröva en eventuell överföring till USA. |
+| Omaskade original på lokal server | Godkänt av A&P 2026-12-27, se ADR-001. Registret lagrar bara ett neutralt nummer. A&P ansvarar för behörighet, säkerhetskopiering och gallring på servern. |
 | Leverantören av systemet | Om leverantören får åtkomst till test- eller produktionsmiljö med riktiga uppgifter är den biträde, och ett biträdesavtal krävs. **[Ska bekräftas]** Utveckling sker i dag bara med syntetisk data. |
 | Utvecklingsverktyg | Riktiga avtal får inte laddas upp till utvecklingsverktyg eller AI-tjänster utanför A&P:s tenant utan eget beslut. Regeln finns i `CLAUDE.md`. |
 
@@ -162,7 +164,7 @@ Sannolikhet och konsekvens är leverantörens första bedömning. A&P ska göra 
 | 6 | Finns motparter som är enskilda firmor? | Arbetspaket 1.1 |
 | 7 | Information till medarbetare om systemet och loggningen. | Grind 1a |
 | 8 | Inställningar för Copilot: flex routing, modeller, bevarandepolicy. | Innan Copilot används på riktiga avtal |
-| 9 | Hur ska A&P kunna svara på vilka anbud en viss persons CV finns i? | Grind 1a |
+| 9 | Hur ska A&P kunna svara på vilka anbud en viss persons CV finns i? Förslag 2026-12-27: sök i originalen på den lokala servern, och följ hänvisningsnumret till avtalet. | Grind 1a |
 
 ## 12. Nästa steg
 

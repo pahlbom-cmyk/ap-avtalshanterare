@@ -25,7 +25,7 @@ Status: utkast 1. Ägare: projektägare på A&P (namnges). Beslut loggas i `docs
 
 | # | Status | Dokument |
 |---|---|---|
-| 0.1 | Utkast klart, väntar på A&P:s godkännande. Beslut om Azure-prenumeration är öppet. | `docs/adr/ADR-001-plattform.md` |
+| 0.1 | Utkast reviderat 2026-12-27, väntar på A&P:s godkännande. Beslutet är delat: plattform och start utan AI-inläsning nu, inläsningsväg i ADR-003. A&P:s svar 2026-12-27 är införda. Kvar: licensuppgifter från IT, svar från leverantörer av färdiga tjänster (`docs/utredning-avtalstjanster.md`) och bekräftelse av hur maskningskravet tolkas. Uppdelningen mellan SharePoint och lokal server godkändes 2026-12-27. | `docs/adr/ADR-001-plattform.md` |
 | 0.2 | Utkast klart 2026-12-12, väntar på A&P:s godkännande. Föreslår två preciseringar av ADR-001: beräkningskoden körs i Dataverse, och all körbar kod skrivs i C#. 8 öppna frågor. | `docs/systemdesign.md` |
 | 0.3 | Utkast klart, 13 öppna frågor till A&P | `docs/datamodell.md` |
 | 0.4 | Utkast klart, 7 frågor till A&P. Hotbilden är en risklista, inte en fullständig hotmodell. | `docs/adr/ADR-002-behorighet-och-fillagring.md` |
@@ -118,5 +118,5 @@ Tills dess lagras personalavtal inte i systemet.
 - **A.** Vilken datakälla och vilket licensvillkor gäller för K21 och andra konsultindex från SBIX? (Blockerar 2.2.)
 - **B.** Stöds Word-filer i extraktionen? Dagens källa säger nej för AI Builder. Konvertering till PDF är ett alternativ.
 - **C.** Kostnad per sida för dokumentbearbetning enligt aktuell prislista. (Påverkar valet mellan AI Builder och Azure AI Document Intelligence.)
-- **D.** Dataplacering: vilka Azure-regioner är tillåtna för avtalsdata?
-- **E.** Vem är ansvarig för att godkänna behörighetsmodellen och säkerhetsgranskningen?
+- **D.** Dataplacering: vilka Azure-regioner är tillåtna för avtalsdata? **Besvarad 2026-12-27:** EU. USA bara med maskade personuppgifter, se ADR-001.
+- **E.** Vem är ansvarig för att godkänna behörighetsmodellen och säkerhetsgranskningen? **Besvarad 2026-12-27:** IT. Förslag om ytterligare en godkännare står i ADR-001.
